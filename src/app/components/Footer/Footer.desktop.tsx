@@ -231,7 +231,7 @@ export default function FooterDesktop({ offices }: Props) {
               {t("ctaTitle")}
             </h2>
             <a
-              href="/contacto"
+              href="/contact"
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >

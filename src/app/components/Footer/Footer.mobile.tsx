@@ -25,7 +25,7 @@ export default function FooterMobile({ offices }: Props) {
       <h2 className="color-text-footer heading-section-title">
         {t("ctaTitle")}
       </h2>
-      <a href="/contacto" className="btn-gellix mt-6 w-fit">
+      <a href="/contact" className="btn-gellix mt-6 w-fit">
         {t("ctaButton")}
       </a>
 
