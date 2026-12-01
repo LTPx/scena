@@ -9,24 +9,14 @@ interface Props {
   data: NewsPageWp;
 }
 
-const MOCK_COUNT = 24;
-
 const ACTIVE_LINE_TOP = 60;
 
 export default function PressPageDesktop({ data }: Props) {
   const [scrollIndex, setScrollIndex] = useState(0);
-
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
   const itemRefs = useRef<(HTMLDivElement | null)[]>([]);
 
-  const mockNews =
-    data.news.length > 0
-      ? Array.from({ length: MOCK_COUNT }, (_, i) => ({
-          ...data.news[0],
-          id: `${data.news[0].id}-mock-${i}`,
-        }))
-      : data.news;
+  const news = data.news;
 
   useEffect(() => {
     const items = itemRefs.current.filter(Boolean) as HTMLDivElement[];
@@ -51,7 +41,7 @@ export default function PressPageDesktop({ data }: Props) {
 
     items.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [mockNews.length]);
+  }, [news.length]);
 
   const activeIndex = hoveredIndex ?? scrollIndex;
 
@@ -70,7 +60,7 @@ export default function PressPageDesktop({ data }: Props) {
           onMouseLeave={() => setHoveredIndex(null)}
           className={`${COLS.newsList} mt-[40px] flex flex-col gap-[clamp(24px,5vh,56px)]`}
         >
-          {mockNews.map((item, index) => (
+          {news.map((item, index) => (
             <div
               key={item.id}
               data-index={index}
