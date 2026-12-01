@@ -12,6 +12,7 @@ import {
   ShowroomPageWp,
 } from "../_interfaces/wordpress-components";
 import { WordPressFrontendPage } from "../_interfaces/wordpress-page";
+import { draftMode } from "next/headers";
 
 export const WORDPRESS_API_URL = "https://staging.e-scena.com/wp-json";
 type Locale = "en" | "es" | "de";
@@ -122,17 +123,28 @@ export async function getProjectDetail(
   locale: Locale,
   slug: string,
 ): Promise<ProjectDetailWp> {
-  const url = `${WORDPRESS_API_URL}/custom/v1/project?slug=${slug}&lang=${locale}`;
+  const base = `${WORDPRESS_API_URL}/custom/v1/project?slug=${slug}&lang=${locale}`;
 
-  console.log("🌐 GET PROJECT DETAIL:", url);
+  let isDraft = false;
+  try {
+    isDraft = (await draftMode()).isEnabled;
+  } catch {} // fuera de request (generateStaticParams, sitemap)
 
-  const res = await fetch(url, {
-    next: { revalidate: 60 },
-  });
+  const res = isDraft
+    ? await fetch(`${base}&preview=1`, {
+        cache: "no-store",
+        headers: {
+          Authorization:
+            "Basic " +
+            Buffer.from(
+              `${process.env.WP_APP_USER}:${process.env.WP_APP_PASSWORD}`,
+            ).toString("base64"),
+        },
+      })
+    : await fetch(base, { next: { revalidate: 60 } });
 
   const json = await res.json();
   if (!res.ok) throw new Error(json.message);
-
   return json;
 }
 
