@@ -1,4 +1,12 @@
 {
+  "Home": {
+    "viewProjects": "Projekte ansehen",
+    "viewShowrooms": "Showrooms ansehen",
+    "ourShowrooms": "Unsere Showrooms"
+  },
+  "Projects": {
+    "title": "Projekte"
+  },
   "Header": {
     "services": "Dienstleistungen",
     "projects": "Projekte",
@@ -39,5 +47,14 @@
     "linkedin": "LinkedIn",
     "backgroundAlt": "Hintergrundbild Kontakt",
     "tagline": "living <br></br>technology"
+  },
+  "OurServices": {
+    "title": "Unsere Dienstleistungen",
+    "explore": "Entdecken",
+    "viewProjects": "Projekte ansehen"
+  },
+  "ServiceDetail": {
+    "title": "Dienstleistungen",
+    "viewProjects": "Projekte ansehen"
   }
 }

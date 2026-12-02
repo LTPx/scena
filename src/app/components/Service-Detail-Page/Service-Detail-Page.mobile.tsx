@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { ServiceDetailWp } from "../../_interfaces/wordpress-components";
 import { getProjectsHref } from "./projectFilters";
@@ -13,10 +13,11 @@ interface Props {
 
 export default function ServiceDetailPageMobile({ data }: Props) {
   const locale = useLocale();
+  const t = useTranslations("ServiceDetail");
 
   return (
     <div data-header-theme="light" className="pb-16 pt-[100px]">
-      <h1 className="heading-header-label">Services</h1>
+      <h1 className="heading-header-label">{t("title")}</h1>
 
       <nav aria-label="Services" className="ml-[130px]">
         <ul className="flex flex-col gap-[2px]">
@@ -76,7 +77,7 @@ export default function ServiceDetailPageMobile({ data }: Props) {
           href={getProjectsHref(data.slug, locale)}
           className="btn-gellix mt-12 w-fit bg-white text-[#A89572]"
         >
-          See Projects
+          {t("viewProjects")}
         </Link>
       </div>
     </div>

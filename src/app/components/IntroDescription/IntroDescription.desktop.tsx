@@ -2,6 +2,7 @@
 
 import { Link } from "@/navigation";
 import Grid, { COLS, GRID_COLS_COUNT } from "../layout/Grid";
+import { useTranslations } from "next-intl";
 
 const START_COL = 3;
 
@@ -14,10 +15,12 @@ interface Props {
 
 export default function IntroDescriptionDesktop({
   description,
-  buttonLabel = "Ver proyectos",
-  buttonHref = "/proyectos",
+  buttonLabel,
+  buttonHref = "/projects",
   textEndCol,
 }: Props) {
+  const t = useTranslations("Home");
+  const label = buttonLabel ?? t("viewProjects");
   const html = description.replace(/\n/g, "<br />");
 
   const endCol =
@@ -41,7 +44,7 @@ export default function IntroDescriptionDesktop({
           <span dangerouslySetInnerHTML={{ __html: html }} />
 
           <Link href={buttonHref} className="btn-gellix ml-2 align-middle">
-            {buttonLabel}
+            {label}
           </Link>
         </div>
       </Grid>

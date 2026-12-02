@@ -1,4 +1,6 @@
 "use client";
+import { Link } from "@/navigation";
+import { useTranslations } from "next-intl";
 
 interface Props {
   description: string;
@@ -8,9 +10,12 @@ interface Props {
 
 export default function IntroDescriptionMobile({
   description,
-  buttonLabel = "Ver proyectos",
-  buttonHref = "/proyectos",
+  buttonLabel,
+  buttonHref = "/projects",
 }: Props) {
+  const t = useTranslations("Home");
+  const label = buttonLabel ?? t("viewProjects");
+
   const html = description
     .replace(/<br\s*\/?>/gi, " ")
     .replace(/\s*\n\s*/g, " ")
@@ -28,9 +33,9 @@ export default function IntroDescriptionMobile({
         <span dangerouslySetInnerHTML={{ __html: html }} />
       </div>
 
-      <a href={buttonHref} className="btn-gellix mt-6">
-        {buttonLabel}
-      </a>
+      <Link href={buttonHref} className="btn-gellix mt-6">
+        {label}
+      </Link>
     </div>
   );
 }

@@ -7,6 +7,7 @@ import Grid, { COLS, offsetForColumn } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import { useLenis } from "../SmoothScrollProvider";
 import { ProjectsPageProps, useProjectsFilter } from "./useProjectsFilter";
+import { useTranslations } from "next-intl";
 
 const NEXT_PROJECT_PEEK_PX = 85;
 
@@ -17,7 +18,7 @@ const CATEGORIES_LEFT_OFFSET = `calc(${offsetForColumn(
 )} - ${offsetForColumn(IMAGE_START_COL)})`;
 
 const IMAGE_OVERLAY_GRADIENT =
-  "linear-gradient(180deg, rgba(255, 255, 255, 0) 67.85%, rgba(0, 0, 0, 0.4) 100%)";
+  "linear-gradient(180deg, rgba(255, 255, 255, 0) 50%, rgba(0, 0, 0, 0.4) 100%)";
 
 export default function ProjectsPageDesktop({
   data,
@@ -29,6 +30,7 @@ export default function ProjectsPageDesktop({
   );
 
   const lenis = useLenis();
+  const t = useTranslations("Projects");
 
   const stickyRef = useRef<HTMLDivElement>(null);
   const [projectHeight, setProjectHeight] = useState<number | null>(null);
@@ -82,7 +84,7 @@ export default function ProjectsPageDesktop({
               className="mt-[30px] headline-2 text-[#A89572]"
               style={{ lineHeight: "100%", letterSpacing: "0%" }}
             >
-              Projects
+              {t("title")}
             </h1>
           </div>
 
@@ -134,7 +136,12 @@ export default function ProjectsPageDesktop({
                 />
               </Link>
 
-              <h2 className="pointer-events-none absolute bottom-8 left-8 font-[Gellix] text-[40px] font-normal not-italic leading-[100%] tracking-[0%] text-white">
+              <h2
+                className="pointer-events-none absolute bottom-8 left-8 font-[Gellix] text-[40px] font-normal not-italic leading-[100%] tracking-[0%] text-white text-balance"
+                style={{
+                  maxWidth: `calc(${CATEGORIES_LEFT_OFFSET} - 32px - 16px)`,
+                }}
+              >
                 {item.title}
               </h2>
 

@@ -9,7 +9,7 @@ import {
 } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { ServiceWp } from "../../_interfaces/wordpress-components";
 import {
@@ -47,6 +47,7 @@ export default function OurServicesMobile({ services: rawServices }: Props) {
   );
 
   const locale = useLocale();
+  const t = useTranslations("OurServices");
   const wrapperRef = useRef<HTMLElement>(null);
   const lastHandledTokenRef = useRef<number | null>(null);
 
@@ -101,7 +102,7 @@ export default function OurServicesMobile({ services: rawServices }: Props) {
       data-header-theme="light"
       className="px-[15px] pb-10 pt-[60px] text-[#A89572]"
     >
-      <h2 className="heading-section-title">Our Services</h2>
+      <h2 className="heading-section-title">{t("title")}</h2>
 
       <ul className="mt-6 flex flex-wrap gap-x-4 gap-y-2">
         {services.map((service, index) => (
@@ -184,7 +185,7 @@ export default function OurServicesMobile({ services: rawServices }: Props) {
               transition={CTA_TRANSITION}
             />
           )}
-          <span className="relative z-10">Explorar</span>
+          <span className="relative z-10">{t("explore")}</span>
         </Link>
 
         <Link
@@ -203,7 +204,7 @@ export default function OurServicesMobile({ services: rawServices }: Props) {
               transition={CTA_TRANSITION}
             />
           )}
-          <span className="relative z-10">Ver proyectos</span>
+          <span className="relative z-10">{t("viewProjects")}</span>{" "}
         </Link>
       </motion.div>
     </section>

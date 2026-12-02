@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import { ServiceDetailWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS } from "../layout/Grid";
@@ -16,6 +16,7 @@ interface Props {
 
 export default function ServiceDetailPageDesktop({ data }: Props) {
   const locale = useLocale();
+  const t = useTranslations("ServiceDetail");
 
   return (
     <div data-header-theme="light" className="relative min-h-screen">
@@ -62,7 +63,7 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
               className="flex shrink-0 flex-col gap-[50px]"
               style={{ height: ALIGN_TOP }}
             >
-              <h2 className="headline-1 text-[#A89572]">Servicios</h2>
+              <h2 className="headline-1 text-[#A89572]">{t("title")}</h2>
               <h1 className="font-quadrant text-[66px] font-normal not-italic leading-[110%] tracking-[0%] text-[#A89572]">
                 {data.label}
               </h1>
@@ -84,7 +85,7 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
               href={getProjectsHref(data.slug, locale)}
               className="btn-gellix"
             >
-              Ver proyectos
+              {t("viewProjects")}
             </Link>
           </div>
         </div>

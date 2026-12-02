@@ -6,6 +6,8 @@ import OurServices from "../components/OurServices";
 import Gallery from "../components/Gallery";
 import WhereWeMakeDifference from "../components/WhereWeMakeDifference";
 import FeaturedProjects from "../components/FeaturedProjects";
+import { useTranslations } from "next-intl";
+
 import {
   HomePageWp,
   MediaFileWp,
@@ -28,6 +30,7 @@ function toMediaFiles(hero: HomePageWp["hero_page"] = []): MediaFileWp[] {
 }
 
 function HomePage({ home_information, projects }: Props) {
+  const t = useTranslations("Home");
   const heroPage = toMediaFiles(home_information.hero_page);
 
   return (
@@ -44,13 +47,10 @@ function HomePage({ home_information, projects }: Props) {
         <IntroDescription
           description={home_information.visit_us_description.description}
           buttonHref="/contact"
-          buttonLabel="Ver showrooms"
+          buttonLabel={t("viewShowrooms")}
           textEndCol={11}
         />
-        <Gallery
-          gallery={home_information.gallery}
-          title="Nuestros showrooms"
-        />
+        <Gallery gallery={home_information.gallery} title={t("ourShowrooms")} />
         <div
           data-header-theme="light"
           aria-hidden

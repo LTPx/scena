@@ -1,4 +1,12 @@
 {
+  "Home": {
+    "viewProjects": "View projects",
+    "viewShowrooms": "View showrooms",
+    "ourShowrooms": "Our showrooms"
+  },
+  "Projects": {
+    "title": "Projects"
+  },
   "Header": {
     "services": "Services",
     "projects": "Projects",
@@ -6,7 +14,10 @@
     "showrooms": "Showrooms",
     "news": "News",
     "outlet": "Outlet",
-    "contact": "Contact"
+    "contact": "Contact",
+    "viewProjects": "View projects",
+    "viewShowrooms": "View showrooms",
+    "ourShowrooms": "Our showrooms"
   },
   "HeaderSub": {
     "services": {
@@ -39,5 +50,14 @@
     "linkedin": "LinkedIn",
     "backgroundAlt": "Contact background",
     "tagline": "living <br></br>technology"
+  },
+  "OurServices": {
+    "title": "Our services",
+    "explore": "Explore",
+    "viewProjects": "View projects"
+  },
+  "ServiceDetail": {
+    "title": "Services",
+    "viewProjects": "View projects"
   }
 }

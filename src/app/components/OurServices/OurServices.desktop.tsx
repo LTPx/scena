@@ -3,7 +3,7 @@ import Grid, { COLS } from "../layout/Grid";
 import TypewriterText from "../TypewriterText";
 import { useLenis } from "../SmoothScrollProvider";
 import Image from "next/image";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { Link } from "@/navigation";
 import {
   SERVICE_ORDER,
@@ -76,6 +76,7 @@ export default function OurServicesDesktop({
   const wrapperRef = useRef<HTMLDivElement>(null);
   const lenis = useLenis();
   const locale = useLocale();
+  const t = useTranslations("OurServices");
 
   const [activeIndex, setActiveIndex] = useState(0);
   const activeIndexRef = useRef(0);
@@ -288,7 +289,7 @@ export default function OurServicesDesktop({
       >
         <div className={`${COLS.content} row-start-1 overflow-hidden`}>
           <h2 className="headline-2 text-[#A89572]">
-            <TypewriterText text="Nuestros servicios" play={hasEntered} />
+            <TypewriterText text={t("title")} play={hasEntered} />
           </h2>
         </div>
         <div className="pointer-events-none col-start-1 col-span-6 row-start-1 row-end-4 grid grid-cols-6 gap-x-6 self-start">
@@ -383,7 +384,7 @@ export default function OurServicesDesktop({
                   transition={CTA_TRANSITION}
                 />
               )}
-              <span className="relative z-10">Explorar</span>
+              <span className="relative z-10">{t("explore")}</span>
             </Link>
 
             <Link
@@ -402,7 +403,7 @@ export default function OurServicesDesktop({
                   transition={CTA_TRANSITION}
                 />
               )}
-              <span className="relative z-10">Ver proyectos</span>
+              <span className="relative z-10">{t("viewProjects")}</span>{" "}
             </Link>
           </motion.div>
         </div>

@@ -6,6 +6,7 @@ import { Link } from "@/navigation";
 import { ProjectsPageProps, useProjectsFilter } from "./useProjectsFilter";
 import { useStickyHorizontal } from "./useStickyHorizontal";
 import { getAspectRatioNumber } from "../Gallery/aspect";
+import { useTranslations } from "next-intl";
 
 const IMAGE_OVERLAY_GRADIENT =
   "linear-gradient(180deg, rgba(255, 255, 255, 0) 67.85%, rgba(0, 0, 0, 0.4) 100%)";
@@ -23,6 +24,7 @@ export default function ProjectsPageMobile({
   );
 
   const isFirstFilterRun = useRef(true);
+  const t = useTranslations("Projects");
 
   const wrapperRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -61,7 +63,7 @@ export default function ProjectsPageMobile({
       data-header-theme="light"
       className="relative isolate z-0 pb-[40px] pt-[220px]"
     >
-      <h1 className="heading-header-label">Projects</h1>
+      <h1 className="heading-header-label">{t("title")}</h1>
 
       <div className="relative flex flex-wrap items-center gap-2 px-[16px] pb-[16px]">
         {data.filters.map((filter) => {

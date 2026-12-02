@@ -103,7 +103,6 @@ export default function WhereWeMakeDifferenceDesktop({ data }: Props) {
             }}
             className="row-start-2"
           >
-            {/* Capa interna: la card visible, con la escala del hover. */}
             <motion.div
               animate={{ scale: hoverScale }}
               transition={HOVER_TRANSITION}

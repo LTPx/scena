@@ -140,7 +140,10 @@ export default function FeaturedProjectsDesktop({
                 />
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
-                <span className="absolute bottom-8 left-8 headline-1 text-[#F6F5F1]">
+                <span
+                  className="absolute bottom-8 left-8 headline-1 text-[#F6F5F1] text-balance"
+                  style={{ maxWidth: `calc(${tagsLeftOffset} - 32px - 16px)` }}
+                >
                   {project.title}
                 </span>
               </Link>
