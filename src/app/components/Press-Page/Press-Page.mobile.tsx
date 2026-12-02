@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { NewsPageWp } from "@/app/_interfaces/wordpress-components";
 import { Link } from "@/navigation";
 
@@ -8,9 +9,11 @@ interface Props {
 }
 
 export default function PressPageMobile({ data }: Props) {
+  const t = useTranslations("Header");
+
   return (
     <div data-header-theme="light" className="px-[15px] pb-20 pt-[220px]">
-      <h1 className="heading-header-label">Noticias</h1>
+      <p className="heading-header-label">{t("news")}</p>
       <h1
         className="heading-section-title text-[#A89572]"
         dangerouslySetInnerHTML={{ __html: data.title }}
