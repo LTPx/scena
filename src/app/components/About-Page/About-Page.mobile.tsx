@@ -1,5 +1,6 @@
 "use client";
 
+import { useTranslations } from "next-intl";
 import { AboutPageWp } from "../../_interfaces/wordpress-components";
 import Gallery from "../Gallery";
 import PartnersMarquee from "../PartnersMarquee";
@@ -14,6 +15,8 @@ const LABEL_CLASS =
 const BIG_TEXT_CLASS = "heading-section-title text-[#A89572]";
 
 export default function AboutPageMobile({ data }: Props) {
+  const t = useTranslations("About.sections");
+
   return (
     <div data-header-theme="light" className="relative">
       <section className="px-[15px] pb-10 pt-[220px]">
@@ -27,7 +30,7 @@ export default function AboutPageMobile({ data }: Props) {
       <Gallery gallery={data.gallery} />
 
       <section className="px-[15px] py-12">
-        <p className={LABEL_CLASS}>Nuestro equipo</p>
+        <p className={LABEL_CLASS}>{t("team")}</p>
 
         <p className={`${BIG_TEXT_CLASS} mt-6`}>{data.team.description}</p>
 
@@ -54,7 +57,7 @@ export default function AboutPageMobile({ data }: Props) {
 
       <section className="pb-20 pt-6">
         <div className="px-[15px]">
-          <p className={LABEL_CLASS}>Nuestros partners</p>
+          <p className={LABEL_CLASS}>{t("partners")}</p>
 
           <p
             className={`${BIG_TEXT_CLASS} mt-6`}

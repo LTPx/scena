@@ -3,6 +3,7 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
 import Grid, {
   COLS,
   offsetForColumn,
@@ -45,6 +46,7 @@ function OutletCtas({
   hover,
   onHover,
 }: OutletCtasProps) {
+  const t = useTranslations("OutletDetail");
   const containerRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState<{
     x: number;
@@ -124,7 +126,7 @@ function OutletCtas({
           target === "buy" ? "text-white" : "text-[#A89572]"
         } ${!canBuy ? "pointer-events-none opacity-40" : ""}`}
       >
-        {isAvailable ? "Comprar ahora" : "Agotado"}
+        {isAvailable ? t("buyNow") : t("soldOut")}
       </a>
 
       <Link
@@ -135,13 +137,14 @@ function OutletCtas({
           target === "info" ? "text-white" : "text-[#A89572]"
         }`}
       >
-        Solicitar información
+        {t("requestInfo")}
       </Link>
     </div>
   );
 }
 
 export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
+  const t = useTranslations("OutletDetail");
   const { products } = props;
   const {
     product,
@@ -235,7 +238,7 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
           href="/outlet"
           className={`${COLS.outletLabel} headline-1 text-[#A89572]`}
         >
-          Outlet
+          {t("outlet")}
         </Link>
 
         <h1 className={`${COLS.outletDetailTitle} headline-1 text-[#A89572]`}>
@@ -249,7 +252,7 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
             type="button"
             onClick={handleNext}
             disabled={isTransitioning}
-            aria-label="Siguiente producto"
+            aria-label={t("nextProduct")}
             style={{ left: NEXT_ARROW_LEFT }}
             className="cursor-pointer absolute top-0 z-10 font-[Gellix] text-[28px] font-normal not-italic leading-[100%] tracking-[0%] text-[#A89572] disabled:opacity-40"
           >
@@ -334,7 +337,9 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
                             key={dotIndex}
                             type="button"
                             onClick={() => setGalleryIndex(dotIndex)}
-                            aria-label={`Ver foto ${dotIndex + 1}`}
+                            aria-label={t("viewPhoto", {
+                              number: dotIndex + 1,
+                            })}
                             className={`h-2 w-2 rounded-full border border-[#A89572] transition-colors duration-300 ${
                               dotIndex === galleryIndex
                                 ? "bg-[#A89572]"
@@ -373,9 +378,9 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
 
                       <p className="headline-1 text-[#A89572]">
                         <span className="line-through">
-                          RRP: {p.original_price}
+                          {t("rrp")}: {p.original_price}
                         </span>{" "}
-                        | Outlet: {p.outlet_price}
+                        | {t("outlet")}: {p.outlet_price}
                       </p>
 
                       <OutletCtas

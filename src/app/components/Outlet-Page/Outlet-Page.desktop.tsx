@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import Grid, {
   COLS,
   colSpanWidth,
@@ -26,6 +27,7 @@ const VH_PER_100VW_TRAVEL = 90;
 const REVEAL_BUFFER_VH = 40;
 
 export default function OutletPageDesktop({ data }: Props) {
+  const t = useTranslations("Outlet");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const filteredProducts = useMemo(() => {
@@ -175,9 +177,9 @@ export default function OutletPageDesktop({ data }: Props) {
                 </p>
                 <p className="font-sans text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572] opacity-50">
                   <span className="line-through">
-                    Original {product.original_price}
+                    {t("original")} {product.original_price}
                   </span>{" "}
-                  | Outlet {product.outlet_price}
+                  | {t("outlet")} {product.outlet_price}
                 </p>
               </div>
             </Link>

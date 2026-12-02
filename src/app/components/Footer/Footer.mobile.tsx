@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
+import { Link } from "@/navigation";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -25,9 +26,9 @@ export default function FooterMobile({ offices }: Props) {
       <h2 className="color-text-footer heading-section-title">
         {t("ctaTitle")}
       </h2>
-      <a href="/contact" className="btn-gellix mt-6 w-fit">
+      <Link href="/contact" className="btn-gellix mt-6 w-fit">
         {t("ctaButton")}
-      </a>
+      </Link>
 
       <form className="mt-[50px]" onSubmit={(e) => e.preventDefault()}>
         <p className="color-text-footer mb-3 font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-[0%]">

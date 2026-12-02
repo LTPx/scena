@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Image from "next/image";
+import { useTranslations } from "next-intl";
 import { OutletPageWp } from "../../_interfaces/wordpress-components";
 import { Link } from "@/navigation";
 
@@ -10,6 +11,7 @@ interface Props {
 }
 
 export default function OutletPageMobile({ data }: Props) {
+  const t = useTranslations("Outlet");
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
 
   const filteredProducts = useMemo(() => {
@@ -77,9 +79,9 @@ export default function OutletPageMobile({ data }: Props) {
               </p>
               <p className="font-sans text-[14px] font-normal not-italic leading-[135%] text-[#A89572]/50">
                 <span className="line-through">
-                  Original {product.original_price}
+                  {t("original")} {product.original_price}
                 </span>{" "}
-                | Outlet {product.outlet_price}
+                | {t("outlet")} {product.outlet_price}
               </p>
             </div>
           </Link>

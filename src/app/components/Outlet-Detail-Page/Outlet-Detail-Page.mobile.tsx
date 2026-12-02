@@ -3,11 +3,14 @@
 import { useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
+import { useTranslations } from "next-intl";
+import { Link } from "@/navigation";
 import { OutletDetailProps, useOutletDetail } from "./useOutletDetail";
 
 const SWIPE_THRESHOLD_PX = 40;
 
 export default function OutletDetailPageMobile(props: OutletDetailProps) {
+  const t = useTranslations("OutletDetail");
   const {
     product,
     gallery,
@@ -19,6 +22,8 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
   } = useOutletDetail(props);
 
   const touchStartX = useRef<number | null>(null);
+
+  const canBuy = product.is_available && !!product.payment_link;
 
   function onTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
@@ -44,7 +49,7 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
           <button
             type="button"
             onClick={goNext}
-            aria-label="Siguiente producto"
+            aria-label={t("nextProduct")}
             className="flex h-[36px] w-[48px] flex-shrink-0 items-center justify-center rounded-full bg-white font-[Gellix] text-[14px] text-[#A89572]"
           >
             →
@@ -86,7 +91,7 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
                 key={dotIndex}
                 type="button"
                 onClick={() => setGalleryIndex(dotIndex)}
-                aria-label={`Ver foto ${dotIndex + 1}`}
+                aria-label={t("viewPhoto", { number: dotIndex + 1 })}
                 className={`h-2 w-2 rounded-full border border-[#A89572] transition-colors duration-300 ${
                   dotIndex === galleryIndex ? "bg-[#A89572]" : "bg-transparent"
                 }`}
@@ -118,20 +123,33 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
         )}
 
         <p className="heading-section-title text-[#A89572]">
-          <span className="line-through">RRP: {product.original_price}</span> |
-          Outlet: {product.outlet_price}
+          <span className="line-through">
+            {t("rrp")}: {product.original_price}
+          </span>{" "}
+          | {t("outlet")}: {product.outlet_price}
         </p>
 
         <div className="inline-flex w-fit items-center gap-1 rounded-full border border-white bg-white p-1">
-          <button type="button" className="btn-gellix btn-gellix-active">
-            Comprar ahora
-          </button>
-          <button
-            type="button"
+          <a
+            href={canBuy ? product.payment_link : undefined}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-disabled={!canBuy}
+            onClick={(e) => {
+              if (!canBuy) e.preventDefault();
+            }}
+            className={`btn-gellix btn-gellix-active ${
+              !canBuy ? "pointer-events-none opacity-40" : ""
+            }`}
+          >
+            {product.is_available ? t("buyNow") : t("soldOut")}
+          </a>
+          <Link
+            href="/contact"
             className="btn-gellix bg-transparent hover:bg-[#A89572] hover:text-white"
           >
-            Solicitar información
-          </button>
+            {t("requestInfo")}
+          </Link>
         </div>
       </div>
     </div>

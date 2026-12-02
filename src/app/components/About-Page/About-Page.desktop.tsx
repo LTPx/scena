@@ -2,6 +2,7 @@
 
 import { AboutPageWp } from "@/app/_interfaces/wordpress-components";
 import { useEffect, useRef, useState } from "react";
+import { useTranslations } from "next-intl";
 import Grid, { COLS } from "../layout/Grid";
 import { useLenis } from "../SmoothScrollProvider";
 import Gallery from "../Gallery";
@@ -16,11 +17,7 @@ interface Props {
 
 type SectionKey = "team" | "differentiators" | "partners";
 
-const SECTIONS: { key: SectionKey; label: string }[] = [
-  { key: "team", label: "Nuestro equipo" },
-  { key: "differentiators", label: "Factores diferenciadores" },
-  { key: "partners", label: "Nuestros partners" },
-];
+const SECTIONS: SectionKey[] = ["team", "differentiators", "partners"];
 
 const easeInOutCubic = (t: number) =>
   t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
@@ -29,6 +26,7 @@ const FADE_JUMP_THRESHOLD_PX = 900;
 const FADE_DURATION_MS = 280;
 
 export default function AboutPageDesktop({ data }: Props) {
+  const t = useTranslations("About.sections");
   const [activeSection, setActiveSection] = useState<SectionKey>("team");
   const [isTransitioning, setIsTransitioning] = useState(false);
   const lenis = useLenis();
@@ -109,18 +107,18 @@ export default function AboutPageDesktop({ data }: Props) {
 
   const sectionNav = (
     <nav className="flex flex-col gap-2">
-      {SECTIONS.map((section) => {
-        const isActive = section.key === activeSection;
+      {SECTIONS.map((key) => {
+        const isActive = key === activeSection;
         return (
           <button
-            key={section.key}
+            key={key}
             type="button"
-            onClick={() => scrollToSection(section.key)}
+            onClick={() => scrollToSection(key)}
             className={`text-left font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572] transition-opacity duration-300 ${
               isActive ? "opacity-100" : "opacity-40 hover:opacity-70"
             }`}
           >
-            {section.label}
+            {t(key)}
           </button>
         );
       })}

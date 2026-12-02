@@ -56,5 +56,25 @@
   "ServiceDetail": {
     "title": "Dienstleistungen",
     "viewProjects": "Projekte ansehen"
+  },
+  "About": {
+    "sections": {
+      "team": "Unser Team",
+      "differentiators": "Unterscheidungsmerkmale",
+      "partners": "Unsere Partner"
+    }
+  },
+  "Outlet": {
+    "original": "Original",
+    "outlet": "Outlet"
+  },
+  "OutletDetail": {
+    "outlet": "Outlet",
+    "rrp": "UVP",
+    "buyNow": "Jetzt kaufen",
+    "soldOut": "Ausverkauft",
+    "requestInfo": "Informationen anfragen",
+    "nextProduct": "Nächstes Produkt",
+    "viewPhoto": "Foto {number} ansehen"
   }
 }

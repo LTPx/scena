@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS, colSpanWidth } from "../layout/Grid";
 import GlassButton from "../GlassButton";
+import { Link } from "@/navigation";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -230,13 +231,13 @@ export default function FooterDesktop({ offices }: Props) {
             >
               {t("ctaTitle")}
             </h2>
-            <a
+            <Link
               href="/contact"
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >
               {t("ctaButton")}
-            </a>
+            </Link>
           </div>
 
           <form className="max-w-md" onSubmit={(e) => e.preventDefault()}>

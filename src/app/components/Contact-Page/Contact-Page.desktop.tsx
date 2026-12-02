@@ -6,6 +6,7 @@ import { useTranslations } from "next-intl";
 import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS } from "../layout/Grid";
 import GlassButton from "../GlassButton";
+import { Link } from "@/navigation";
 
 interface Props {
   data: ContactPageWp;
@@ -177,7 +178,7 @@ export default function ContactPageDesktop({ data }: Props) {
     >
       <Image
         src={data.background_image.url}
-        alt={data.background_image.alt || ""}
+        alt={data.background_image.alt || t("backgroundAlt")}
         fill
         priority={false}
         className="-z-10 object-cover"
@@ -193,13 +194,13 @@ export default function ContactPageDesktop({ data }: Props) {
         >
           <div>
             <CtaTitle text={t("ctaTitle")} />
-            <a
+            <Link
               href="/contact"
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >
               {t("ctaButton")}
-            </a>
+            </Link>
           </div>
 
           <form className="max-w-md" onSubmit={(e) => e.preventDefault()}>
