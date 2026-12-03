@@ -5,7 +5,12 @@ import { Link, usePathname } from "@/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { AnimatePresence, motion, Transition } from "framer-motion";
 import { INTRO_REVEAL_TRANSITION } from "../../context/introStore";
-import { NAV_ITEMS, LOCALES, getServiceHref } from "./navItems";
+import {
+  NAV_ITEMS,
+  LOCALES,
+  getServiceHref,
+  getLocalizedPathname,
+} from "./navItems";
 import { useHeaderCore } from "./useHeaderCore";
 import { useHideOnScroll } from "./useHideOnScroll";
 
@@ -123,7 +128,7 @@ export default function HeaderMobile() {
                 {LOCALES.map((l, i) => (
                   <span key={l.code} className="flex items-center gap-2">
                     <Link
-                      href={pathname}
+                      href={getLocalizedPathname(pathname, l.code)}
                       locale={l.code}
                       onClick={closeMenu}
                       className={`text-[#F6F5F1] ${

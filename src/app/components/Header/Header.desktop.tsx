@@ -6,7 +6,12 @@ import { useLocale, useTranslations } from "next-intl";
 import Grid, { COLS } from "../layout/Grid";
 import { INTRO_REVEAL_TRANSITION } from "../../context/introStore";
 import { motion } from "framer-motion";
-import { NAV_ITEMS, LOCALES, getServiceHref } from "./navItems";
+import {
+  NAV_ITEMS,
+  LOCALES,
+  getServiceHref,
+  getLocalizedPathname,
+} from "./navItems";
 import { useHeaderCore } from "./useHeaderCore";
 
 const SUBMENU_CLOSE_DELAY_MS = 200;
@@ -64,7 +69,6 @@ export default function HeaderDesktop() {
     }
   }, [isOpen, cancelSubmenuClose]);
 
-  // Al cambiar de submenú (o cerrarlo) se reinicia el hover de los subítems.
   useEffect(() => {
     setHoveredSubKey(null);
   }, [activeKey]);
@@ -223,7 +227,7 @@ export default function HeaderDesktop() {
               {LOCALES.map((l, i) => (
                 <span key={l.code} className="flex items-center gap-2">
                   <Link
-                    href={pathname}
+                    href={getLocalizedPathname(pathname, l.code)}
                     locale={l.code}
                     onClick={closeMenu}
                     className={`font-normal not-italic text-[16px] leading-[135%] tracking-[0%] text-[#F6F5F1] transition-colors hover:text-[#F6F5F166] ${

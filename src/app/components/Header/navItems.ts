@@ -57,3 +57,24 @@ export function getServiceHref(key: string, locale: string) {
   const slug = SERVICE_SLUGS[locale as Locale]?.[key];
   return slug ? `/services/${slug}` : "/services";
 }
+
+function getServiceKeyFromSlug(slug: string): string | undefined {
+  for (const locale of Object.keys(SERVICE_SLUGS) as Locale[]) {
+    const entry = Object.entries(SERVICE_SLUGS[locale]).find(
+      ([, s]) => s === slug,
+    );
+    if (entry) return entry[0];
+  }
+  return undefined;
+}
+
+export function getLocalizedPathname(
+  pathname: string,
+  targetLocale: string,
+): string {
+  const match = pathname.match(/^\/services\/([^/]+)\/?$/);
+  if (!match) return pathname;
+
+  const key = getServiceKeyFromSlug(match[1]);
+  return key ? getServiceHref(key, targetLocale) : "/services";
+}
