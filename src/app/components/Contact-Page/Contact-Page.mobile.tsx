@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
+import { SOCIAL_LINKS } from "../Footer/socialLinks";
 
 interface Props {
   data: ContactPageWp;
@@ -91,7 +92,21 @@ export default function ContactPageMobile({ data }: Props) {
             {t("followUs")}
           </p>
           <p className="font-[Gellix] text-[20px] font-normal leading-[120%]">
-            <a href="#">{t("instagram")}</a> | <a href="#">{t("linkedin")}</a>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("instagram")}
+            </a>{" "}
+            |{" "}
+            <a
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t("linkedin")}
+            </a>
           </p>
         </div>
 

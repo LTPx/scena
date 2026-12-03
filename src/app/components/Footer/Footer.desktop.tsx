@@ -7,6 +7,7 @@ import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS, colSpanWidth } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
+import { SOCIAL_LINKS } from "./socialLinks";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -178,7 +179,21 @@ function RightInfo() {
     >
       <p style={line(b1)}>{t("followUs")}</p>
       <p className="footer-links" style={line(b2)}>
-        <a href="#">Instagram</a> | <a href="#">LinkedIn</a>
+        <a
+          href={SOCIAL_LINKS.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Instagram
+        </a>{" "}
+        |{" "}
+        <a
+          href={SOCIAL_LINKS.linkedin}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          LinkedIn
+        </a>
       </p>
       <p className="footer-links" style={line(b3)}>
         <a href="#">{t("privacyPolicy")}</a> | <a href="#">{t("cookies")}</a>

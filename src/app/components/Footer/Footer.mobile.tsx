@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
+import { SOCIAL_LINKS } from "./socialLinks";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -93,14 +94,37 @@ export default function FooterMobile({ offices }: Props) {
         <div className="paragraph-final-footer-mobile">
           <p>{t("followUs")}</p>
           <p className="text-[20px] leading-[27px]">
-            <a href="#">Instagram</a> | <a href="#">LinkedIn</a>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Instagram
+            </a>{" "}
+            |{" "}
+            <a
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              LinkedIn
+            </a>
           </p>
         </div>
 
         <div className="paragraph-final-footer">
           <p>{t("privacyPolicy")}</p>
           <p>{t("cookies")}</p>
-          <p className="mt-4">{t("designBy")} Positive</p>
+          <p className="mt-4">
+            <a
+              href="https://bypositive.es/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-links"
+            >
+              {t("designBy")} Positive
+            </a>
+          </p>{" "}
         </div>
       </div>
 

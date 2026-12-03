@@ -7,6 +7,7 @@ import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
+import { SOCIAL_LINKS } from "../Footer/socialLinks";
 
 interface Props {
   data: ContactPageWp;
@@ -160,7 +161,21 @@ function BottomRow({
         >
           <p>{followUs}</p>
           <p className="footer-links">
-            <a href="#">{instagram}</a> | <a href="#">{linkedin}</a>
+            <a
+              href={SOCIAL_LINKS.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {instagram}
+            </a>{" "}
+            |{" "}
+            <a
+              href={SOCIAL_LINKS.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {linkedin}
+            </a>{" "}
           </p>
         </div>
       </div>
