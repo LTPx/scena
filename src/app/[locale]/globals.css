@@ -215,6 +215,30 @@ body {
   letter-spacing: -0.02em;
 }
 
+.service-detail-title {
+  font-size: 66px;
+  white-space: nowrap;
+}
+
+@media (max-width: 1439px) {
+  .service-detail-title {
+    font-size: min(66px, 4.58vw);
+  }
+}
+
+@media (max-height: 800px) {
+  .service-detail-heading {
+    font-size: min(38px, 4.4vh);
+    line-height: 1.15;
+  }
+}
+
+@media (max-height: 680px) {
+  .service-detail-heading {
+    font-size: min(38px, 4vh);
+  }
+}
+
 .headline-3 {
   font-family: Gellix, sans-serif;
   font-weight: 400;
@@ -291,4 +315,35 @@ body {
 }
 .footer-links a:hover {
   opacity: 1;
+}
+
+.services-section-title {
+  font-size: 38px;
+}
+
+.services-title {
+  font-size: 38px;
+  line-height: 1.15;
+}
+
+@media (max-width: 1199px) {
+  .services-section-title {
+    font-size: min(38px, 9.5cqw);
+  }
+
+  .services-title {
+    font-size: min(38px, 8cqw);
+  }
+}
+
+@media (max-width: 1300px) and (max-height: 850px) {
+  .services-title {
+    font-size: min(48px, 10cqw, 5.2vh);
+  }
+}
+
+@media (max-width: 1199px) and (max-height: 680px) {
+  .services-title {
+    font-size: min(38px, 8cqw, 4vh);
+  }
 }

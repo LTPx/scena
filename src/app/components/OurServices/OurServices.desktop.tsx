@@ -287,11 +287,14 @@ export default function OurServicesDesktop({
         data-header-theme="light"
         className="sticky top-0 grid-rows-[auto_1fr_auto] pt-[30px] pb-[40px] overflow-hidden"
       >
-        <div className={`${COLS.content} row-start-1 overflow-hidden`}>
-          <h2 className="headline-2 text-[#A89572]">
+        <div
+          className={`${COLS.content} row-start-1 pb-[16px] -mb-[16px] [container-type:inline-size]`}
+        >
+          <h2 className="services-section-title headline-2 whitespace-nowrap text-[#A89572]">
             <TypewriterText text={t("title")} play={hasEntered} />
           </h2>
         </div>
+
         <div className="pointer-events-none col-start-1 col-span-6 row-start-1 row-end-4 grid grid-cols-6 gap-x-6 self-start">
           <ul
             className={`${COLS.list} pointer-events-auto flex flex-col gap-2`}
@@ -324,11 +327,11 @@ export default function OurServicesDesktop({
           </ul>
         </div>
 
-        <div className="pointer-events-none col-start-1 col-span-6 row-start-1 row-end-4 grid grid-cols-6 gap-x-6 self-start">
-          <div
-            className={`${COLS.content} pointer-events-auto`}
-            style={{ marginTop: ALIGN_TOP, paddingRight: TEXT_PAD_RIGHT }}
-          >
+        <div
+          className={`${COLS.content} row-start-1 row-end-4 flex min-h-0 flex-col self-stretch [container-type:inline-size]`}
+          style={{ paddingRight: TEXT_PAD_RIGHT }}
+        >
+          <div className="min-h-0 flex-1" style={{ paddingTop: ALIGN_TOP }}>
             <AnimatePresence mode="wait">
               <motion.h3
                 key={`title-${active.title}`}
@@ -336,76 +339,73 @@ export default function OurServicesDesktop({
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -16 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="headline-1 font-sans text-[#A89572] mt-[-6px]"
+                className="services-title headline-1 font-sans text-[#A89572] mt-[-6px]"
               >
                 {active.title}
               </motion.h3>
             </AnimatePresence>
           </div>
-        </div>
 
-        <div
-          className={`${COLS.content} row-start-3 flex flex-col`}
-          style={{ paddingRight: TEXT_PAD_RIGHT }}
-        >
-          <AnimatePresence mode="wait">
-            <motion.p
-              key="short-desc"
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -16 }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
-              dangerouslySetInnerHTML={{
-                __html: active.description.replace(/<\/?p[^>]*>/g, "").trim(),
-              }}
-            />
-          </AnimatePresence>
+          <div className="flex shrink-0 flex-col pt-6">
+            <AnimatePresence mode="wait">
+              <motion.p
+                key="short-desc"
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -16 }}
+                transition={{ duration: 0.5, ease: "easeOut" }}
+                className="font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
+                dangerouslySetInnerHTML={{
+                  __html: active.description.replace(/<\/?p[^>]*>/g, "").trim(),
+                }}
+              />
+            </AnimatePresence>
 
-          <motion.div
-            layout
-            transition={CTA_TRANSITION}
-            onMouseLeave={() => setCtaHover(null)}
-            className="mt-[30px] inline-flex w-fit items-center gap-1 rounded-full border border-white bg-white p-1"
-          >
-            <Link
-              href={activeHref}
-              onMouseEnter={() => setCtaHover("know")}
-              className={`relative z-10 btn-gellix bg-transparent duration-300 delay-150 ${
-                pillTarget === "know" ? "text-white" : "text-[#A89572]"
-              }`}
+            <motion.div
+              layout
+              transition={CTA_TRANSITION}
+              onMouseLeave={() => setCtaHover(null)}
+              className="mt-[30px] inline-flex w-fit items-center gap-1 rounded-full border border-white bg-white p-1"
             >
-              {pillTarget === "know" && (
-                <motion.span
-                  layoutId="cta-pill"
-                  initial={false}
-                  animate={{ opacity: pillOpacity }}
-                  className="absolute inset-0 rounded-full bg-[#A89572]"
-                  transition={CTA_TRANSITION}
-                />
-              )}
-              <span className="relative z-10">{t("explore")}</span>
-            </Link>
+              <Link
+                href={activeHref}
+                onMouseEnter={() => setCtaHover("know")}
+                className={`relative z-10 btn-gellix whitespace-nowrap bg-transparent duration-300 delay-150 ${
+                  pillTarget === "know" ? "text-white" : "text-[#A89572]"
+                }`}
+              >
+                {pillTarget === "know" && (
+                  <motion.span
+                    layoutId="cta-pill"
+                    initial={false}
+                    animate={{ opacity: pillOpacity }}
+                    className="absolute inset-0 rounded-full bg-[#A89572]"
+                    transition={CTA_TRANSITION}
+                  />
+                )}
+                <span className="relative z-10">{t("explore")}</span>
+              </Link>
 
-            <Link
-              href={projectsHref}
-              onMouseEnter={() => setCtaHover("projects")}
-              className={`relative z-10 btn-gellix bg-transparent duration-300 delay-150 ${
-                pillTarget === "projects" ? "text-white" : "text-[#A89572]"
-              }`}
-            >
-              {pillTarget === "projects" && (
-                <motion.span
-                  layoutId="cta-pill"
-                  initial={false}
-                  animate={{ opacity: pillOpacity }}
-                  className="absolute inset-0 rounded-full bg-[#A89572]"
-                  transition={CTA_TRANSITION}
-                />
-              )}
-              <span className="relative z-10">{t("viewProjects")}</span>{" "}
-            </Link>
-          </motion.div>
+              <Link
+                href={projectsHref}
+                onMouseEnter={() => setCtaHover("projects")}
+                className={`relative z-10 btn-gellix whitespace-nowrap bg-transparent duration-300 delay-150 ${
+                  pillTarget === "projects" ? "text-white" : "text-[#A89572]"
+                }`}
+              >
+                {pillTarget === "projects" && (
+                  <motion.span
+                    layoutId="cta-pill"
+                    initial={false}
+                    animate={{ opacity: pillOpacity }}
+                    className="absolute inset-0 rounded-full bg-[#A89572]"
+                    transition={CTA_TRANSITION}
+                  />
+                )}
+                <span className="relative z-10">{t("viewProjects")}</span>
+              </Link>
+            </motion.div>
+          </div>
         </div>
 
         <div

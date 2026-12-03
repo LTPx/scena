@@ -49,7 +49,7 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
 
         <div
           data-lenis-prevent
-          className={`${COLS.content} row-start-1 min-h-0 overflow-y-auto overscroll-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          className={`${COLS.content} row-start-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain [container-type:inline-size] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           style={{ height: `calc(100% + ${PAGE_BOTTOM_PX}px)` }}
         >
           <div
@@ -64,12 +64,12 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
               style={{ height: ALIGN_TOP }}
             >
               <h2 className="headline-1 text-[#A89572]">{t("title")}</h2>
-              <h1 className="font-quadrant text-[66px] font-normal not-italic leading-[110%] tracking-[0%] text-[#A89572]">
+              <h1 className="service-detail-title font-quadrant font-normal not-italic leading-[110%] tracking-[0%] text-[#A89572]">
                 {data.label}
               </h1>
             </div>
 
-            <h2 className="headline-1 text-[#A89572] mt-[-6px]">
+            <h2 className="service-detail-heading headline-1 text-[#A89572] mt-[-6px]">
               {data.title}
             </h2>
             <div
