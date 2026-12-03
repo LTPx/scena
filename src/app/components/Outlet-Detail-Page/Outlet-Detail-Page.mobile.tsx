@@ -110,7 +110,7 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
         )}
 
         {product.description && (
-          <p
+          <div
             className="font-[Gellix] text-[16px] leading-[135%] text-[#A89572]"
             dangerouslySetInnerHTML={{ __html: product.description }}
           />

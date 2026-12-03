@@ -152,14 +152,14 @@ export default function ShowroomsSectionMobile({ data }: Props) {
           })}
         </div>
 
-        <p
+        <div
           className="font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-[0%] text-[#F6F5F1]"
           dangerouslySetInnerHTML={{ __html: activeLocation.contact }}
         />
       </div>
 
       <div className="pointer-events-none absolute inset-x-0 bottom-0 px-[15px] pb-8 text-[#F6F5F1]">
-        <p
+        <div
           className="heading-section-title text-[#F6F5F1]"
           dangerouslySetInnerHTML={{ __html: activeLocation.description }}
         />

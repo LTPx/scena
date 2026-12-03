@@ -21,7 +21,7 @@ export default function AboutPageMobile({ data }: Props) {
     <div data-header-theme="light" className="relative">
       <section className="px-[15px] pb-10 pt-[220px]">
         <h1 className={BIG_TEXT_CLASS}>{data.title}</h1>
-        <p
+        <div
           className="mt-6 font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
           dangerouslySetInnerHTML={{ __html: data.description }}
         />
@@ -59,7 +59,7 @@ export default function AboutPageMobile({ data }: Props) {
         <div className="px-[15px]">
           <p className={LABEL_CLASS}>{t("partners")}</p>
 
-          <p
+          <div
             className={`${BIG_TEXT_CLASS} mt-6`}
             dangerouslySetInnerHTML={{ __html: data.partners.description }}
           />

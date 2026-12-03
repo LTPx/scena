@@ -119,7 +119,7 @@ export default function ShowroomsSectionDesktop({ data, speed = 0.6 }: Props) {
             })}
           </div>
 
-          <p
+          <div
             className="font-sans font-normal text-[20px] leading-[120%] tracking-normal text-[#F6F5F1] [&_a]:underline"
             dangerouslySetInnerHTML={{ __html: activeLocation.contact }}
           />
@@ -128,7 +128,7 @@ export default function ShowroomsSectionDesktop({ data, speed = 0.6 }: Props) {
 
       <Grid className="pointer-events-none absolute inset-x-0 bottom-0 py-10">
         <div className={`${COLS.wideText} pointer-events-auto text-white`}>
-          <p
+          <div
             className="headline-1 text-[#F6F5F1]"
             dangerouslySetInnerHTML={{ __html: activeLocation.description }}
           />

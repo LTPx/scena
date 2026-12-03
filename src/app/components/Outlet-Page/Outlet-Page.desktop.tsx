@@ -117,7 +117,7 @@ export default function OutletPageDesktop({ data }: Props) {
               {data.title}
             </h1>
 
-            <p
+            <div
               style={{ width: colSpanWidth(6) }}
               className="whitespace-pre-line font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572] mt-[30px]"
               dangerouslySetInnerHTML={{ __html: data.description }}

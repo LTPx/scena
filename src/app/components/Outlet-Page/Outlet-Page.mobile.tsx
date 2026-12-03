@@ -25,7 +25,7 @@ export default function OutletPageMobile({ data }: Props) {
       <div className="px-[15px]">
         <h1 className="heading-section-title text-[#A89572]">{data.title}</h1>
 
-        <p
+        <div
           className="mt-8 whitespace-pre-line font-sans text-[16px] font-normal not-italic leading-[135%] tracking-normal text-[#A89572]"
           dangerouslySetInnerHTML={{ __html: data.description }}
         />

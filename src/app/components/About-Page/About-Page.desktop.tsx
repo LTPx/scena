@@ -146,7 +146,7 @@ export default function AboutPageDesktop({ data }: Props) {
           </motion.h1>
         </div>
 
-        <p
+        <div
           className={`${COLS.aboutDescription} mt-[140px] font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]`}
           dangerouslySetInnerHTML={{ __html: data.description }}
         />
@@ -167,7 +167,7 @@ export default function AboutPageDesktop({ data }: Props) {
           <div
             className={`${COLS.content} row-start-1 sticky top-24 self-start`}
           >
-            <p
+            <div
               className="whitespace-pre-line headline-1 text-[#A89572] mt-[-6px]"
               dangerouslySetInnerHTML={{ __html: data.team.description }}
             />
@@ -216,7 +216,7 @@ export default function AboutPageDesktop({ data }: Props) {
           className="pt-[40px] pb-[135px]"
         >
           <Grid>
-            <p
+            <div
               className={`${COLS.aboutPartnersDescription} headline-1 text-[#A89572]`}
               dangerouslySetInnerHTML={{ __html: data.partners.description }}
             />

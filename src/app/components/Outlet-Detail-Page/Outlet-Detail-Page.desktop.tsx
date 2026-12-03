@@ -362,7 +362,7 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
                         </p>
                       )}
                       {p.description && (
-                        <p
+                        <div
                           className="font-[Gellix] text-[16px] leading-[135%] text-[#A89572]"
                           dangerouslySetInnerHTML={{ __html: p.description }}
                         />
