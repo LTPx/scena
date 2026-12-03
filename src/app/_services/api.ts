@@ -6,6 +6,7 @@ import {
   OutletPageWp,
   OutletProductWp,
   ProjectDetailWp,
+  ProjectListItemWp,
   ProjectsPageWp,
   ServiceDetailWp,
   ServiceWp,
@@ -128,7 +129,7 @@ export async function getProjectDetail(
   let isDraft = false;
   try {
     isDraft = (await draftMode()).isEnabled;
-  } catch {} // fuera de request (generateStaticParams, sitemap)
+  } catch {}
 
   const res = isDraft
     ? await fetch(`${base}&preview=1`, {
@@ -323,6 +324,18 @@ export async function getServiceDetail(
 ): Promise<ServiceDetailWp> {
   const url = `${WORDPRESS_API_URL}/custom/v1/service?slug=${slug}&lang=${locale}`;
   console.log("🌐 GET SERVICE DETAIL:", url);
+
+  const res = await fetch(url, { next: { revalidate: 60 } });
+  const json = await res.json();
+  if (!res.ok) throw new Error(json.message);
+  return json;
+}
+
+export async function getFeaturedProjects(
+  locale: Locale,
+): Promise<{ projects: ProjectListItemWp[] }> {
+  const url = `${WORDPRESS_API_URL}/custom/v1/featured-projects?lang=${locale}`;
+  console.log("🌐 GET FEATURED PROJECTS:", url);
 
   const res = await fetch(url, { next: { revalidate: 60 } });
   const json = await res.json();

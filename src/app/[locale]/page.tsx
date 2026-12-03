@@ -3,6 +3,7 @@ import {
   getWordPressCustomPage,
   getProjectsPage,
   getServicesPage,
+  getFeaturedProjects,
 } from "../_services/api";
 import { buildMetadata } from "../_services/seo";
 import HomePage from "./home";
@@ -28,7 +29,7 @@ async function Home({ params }: { params: Promise<{ locale: Locale }> }) {
 
   const [data, projectsPage, servicesPage] = await Promise.all([
     getWordPressCustomPage(locale, "home"),
-    getProjectsPage(locale),
+    getFeaturedProjects(locale),
     getServicesPage(locale),
   ]);
 

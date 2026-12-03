@@ -15,8 +15,6 @@ const OG_LOCALES: Record<string, string> = {
 
 const IS_PROD = process.env.NEXT_PUBLIC_ENV === "production";
 
-// Quita "[STAGING]" de los títulos mientras WP siga en staging.
-// Cuando WP pase a producción puedes dejarlo, no hace daño.
 const clean = (text?: string) =>
   text
     ?.replace(/\s*\[STAGING\]\s*/gi, " ")
@@ -25,11 +23,8 @@ const clean = (text?: string) =>
 
 type Options = {
   locale: string;
-  /** Ruta SIN locale. Ej: "" (home), "/projects", "/projects/mi-slug" */
   path: string;
-  /** Imagen de respaldo si Yoast no trae og_image */
   fallbackImage?: string;
-  /** false en páginas de detalle (el slug puede cambiar entre idiomas) */
   hreflang?: boolean;
 };
 
