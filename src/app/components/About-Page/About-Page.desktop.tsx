@@ -210,23 +210,22 @@ export default function AboutPageDesktop({ data }: Props) {
           <AboutDifferentiatorsTrack data={data.differentiators} />
         </div>
 
-        <Grid
-          as="section"
+        <section
           ref={partnersRef}
           data-section="partners"
           className="pt-[40px] pb-[135px]"
         >
-          <p
-            className={`${COLS.aboutPartnersDescription} headline-1 text-[#A89572]`}
-            dangerouslySetInnerHTML={{ __html: data.partners.description }}
-          />
-          <div
-            style={{ gridColumn: "1 / -1" }}
-            className="relative z-10 mt-[135px] bg-[#f6f5f1]"
-          >
+          <Grid>
+            <p
+              className={`${COLS.aboutPartnersDescription} headline-1 text-[#A89572]`}
+              dangerouslySetInnerHTML={{ __html: data.partners.description }}
+            />
+          </Grid>
+
+          <div className="relative z-10 mt-[135px] w-full bg-[#f6f5f1]">
             <PartnersMarquee partners={data.partners.partners} />
           </div>
-        </Grid>
+        </section>
       </div>
     </div>
   );
