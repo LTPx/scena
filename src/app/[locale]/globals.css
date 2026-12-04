@@ -217,7 +217,9 @@ body {
 
 .service-detail-title {
   font-size: 66px;
-  white-space: nowrap;
+  white-space: normal;
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 @media (max-width: 1439px) {

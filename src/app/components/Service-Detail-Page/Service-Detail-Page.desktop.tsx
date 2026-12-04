@@ -49,7 +49,7 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
 
         <div
           data-lenis-prevent
-          className={`${COLS.content} row-start-1 min-h-0 min-w-0 overflow-y-auto overscroll-contain [container-type:inline-size] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
+          className={`${COLS.content} row-start-1 min-h-0 min-w-0 overflow-y-auto overflow-x-hidden overscroll-contain [container-type:inline-size] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           style={{ height: `calc(100% + ${PAGE_BOTTOM_PX}px)` }}
         >
           <div
@@ -61,7 +61,10 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
           >
             <div
               className="flex shrink-0 flex-col gap-[50px]"
-              style={{ height: ALIGN_TOP }}
+              style={{
+                minHeight: ALIGN_TOP, // antes: height
+                marginRight: `-${TEXT_PAD_RIGHT}`, // el título usa el espacio del padding
+              }}
             >
               <h2 className="headline-1 text-[#A89572]">{t("title")}</h2>
               <h1 className="service-detail-title font-quadrant font-normal not-italic leading-[110%] tracking-[0%] text-[#A89572]">
