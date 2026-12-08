@@ -280,6 +280,12 @@ export interface OutletPageWp {
   yoast_seo?: YoastSeoWp;
 }
 
+export interface LegalPageWp {
+  title: string;
+  content: string;
+  yoast_seo?: YoastSeoWp;
+}
+
 export interface YoastSeoWp {
   seo_title: string;
   seo_desc: string;
@@ -292,3 +298,4 @@ export interface YoastSeoWp {
   twitter_desc?: string;
   twitter_image?: string;
 }
+

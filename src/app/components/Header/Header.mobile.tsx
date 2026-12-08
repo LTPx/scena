@@ -13,6 +13,7 @@ import {
 } from "./navItems";
 import { useHeaderCore } from "./useHeaderCore";
 import { useHideOnScroll } from "./useHideOnScroll";
+import { SOCIAL_LINKS } from "../Footer/socialLinks";
 
 const PANEL_HEIGHT = 750;
 const PANEL_HEIGHT_CSS = `min(${PANEL_HEIGHT}px, 100dvh)`;
@@ -226,7 +227,21 @@ export default function HeaderMobile() {
               {tFooter("followUs")}
             </p>
             <p className="font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-[0%] underline">
-              <a href="#">Instagram</a> | <a href="#">Linkedin</a>
+              <a
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Instagram
+              </a>{" "}
+              |{" "}
+              <a
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Linkedin
+              </a>
             </p>
           </div>
         </div>

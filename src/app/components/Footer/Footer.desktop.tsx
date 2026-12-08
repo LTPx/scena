@@ -156,11 +156,12 @@ function RightInfo() {
   const ready = !!m && H > 0;
   const metrics = m ?? FALLBACK;
   const fs = 14;
-  const lh = Math.min(fs * 1.5, (H - metrics.capH * fs) / 2.8);
+  const lh = Math.min(fs * 1.5, (H - metrics.capH * fs) / 4.2);
   const b1 = metrics.capH * fs;
   const b2 = b1 + lh;
-  const b4 = H;
-  const b3 = H - lh;
+  const b5 = H;
+  const b4 = H - lh;
+  const b3 = H - 2 * lh;
 
   const line = (baseline: number): React.CSSProperties => ({
     position: "absolute",
@@ -196,9 +197,22 @@ function RightInfo() {
         </a>
       </p>
       <p className="footer-links" style={line(b3)}>
-        <a href="#">{t("privacyPolicy")}</a> | <a href="#">{t("cookies")}</a>
+        <Link href="/legal-notice">{t("legalNotice")}</Link> |{" "}
+        <Link href="/privacy-policy">{t("privacyPolicy")}</Link>
       </p>
-      <p style={line(b4)}>
+      <p className="footer-links" style={line(b4)}>
+        <Link href="/cookie-policy">{t("cookies")}</Link> |{" "}
+        <button
+          type="button"
+          className="cursor-pointer"
+          onClick={() =>
+            window.dispatchEvent(new Event("open-cookie-settings"))
+          }
+        >
+          {t("cookieSettings")}
+        </button>
+      </p>
+      <p style={line(b5)}>
         <a
           href="https://bypositive.es/"
           target="_blank"

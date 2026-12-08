@@ -112,19 +112,36 @@ export default function FooterMobile({ offices }: Props) {
           </p>
         </div>
 
-        <div className="paragraph-final-footer">
-          <p>{t("privacyPolicy")}</p>
-          <p>{t("cookies")}</p>
+        <div className="paragraph-final-footer footer-links">
+          <p>
+            <Link href="/legal-notice">{t("legalNotice")}</Link>
+          </p>
+          <p>
+            <Link href="/privacy-policy">{t("privacyPolicy")}</Link>
+          </p>
+          <p>
+            <Link href="/cookie-policy">{t("cookies")}</Link>
+          </p>
+          <p>
+            <button
+              type="button"
+              className="cursor-pointer text-left"
+              onClick={() =>
+                window.dispatchEvent(new Event("open-cookie-settings"))
+              }
+            >
+              {t("cookieSettings")}
+            </button>
+          </p>
           <p className="mt-4">
             <a
               href="https://bypositive.es/"
               target="_blank"
               rel="noopener noreferrer"
-              className="footer-links"
             >
               {t("designBy")} Positive
             </a>
-          </p>{" "}
+          </p>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 import {
   AboutPageWp,
   ContactPageWp,
+  LegalPageWp,
   NewsDetailWp,
   NewsPageWp,
   OutletPageWp,
@@ -341,4 +342,20 @@ export async function getFeaturedProjects(
   const json = await res.json();
   if (!res.ok) throw new Error(json.message);
   return json;
+}
+
+export type LegalSlug = "legal-notice" | "privacy-policy" | "cookie-policy";
+
+export async function getLegalPage(
+  locale: Locale,
+  slug: LegalSlug,
+): Promise<LegalPageWp> {
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  const page: any = await getWordPressCustomPage(locale, slug);
+
+  return {
+    title: decodeEntities(page.title?.rendered ?? page.title ?? ""),
+    content: page.content?.rendered ?? page.content ?? "",
+    yoast_seo: page.yoast_seo,
+  };
 }
