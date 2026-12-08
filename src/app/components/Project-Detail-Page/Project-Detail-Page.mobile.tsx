@@ -36,7 +36,6 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
 
   return (
     <article data-header-theme="light" className="w-full">
-      {/* Hero */}
       <div data-header-theme="dark" className="relative h-dvh w-full">
         <Image
           src={data.hero_image.url}
@@ -56,7 +55,6 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
         </h1>
       </div>
 
-      {/* Info */}
       <div className="px-[16px] pb-[60px] pt-[40px]">
         <div className="flex flex-col gap-1">
           {(Array.isArray(data.information) ? data.information : []).map(
@@ -75,7 +73,7 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
           <p className="font-[Gellix] text-[30px] font-normal not-italic leading-[100%] tracking-[0%] text-[#A89572]">
             {data.headline}
           </p>
-          <p
+          <div
             className="font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
             dangerouslySetInnerHTML={{ __html: data.description }}
           />

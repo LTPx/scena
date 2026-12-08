@@ -89,7 +89,7 @@ export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
 
         <div className={`${COLS.projectContent} flex flex-col gap-[70px]`}>
           <p className="headline-1 text-[#A89572] mt-[-6px]">{data.headline}</p>
-          <p
+          <div
             className="font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
             dangerouslySetInnerHTML={{ __html: data.description }}
           />

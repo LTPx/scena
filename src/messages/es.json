@@ -79,5 +79,10 @@
     "requestInfo": "Solicitar información",
     "nextProduct": "Siguiente producto",
     "viewPhoto": "Ver foto {number}"
+  },
+  "NotFound": {
+    "title": "Página no encontrada",
+    "description": "La página que buscas no existe o ha sido movida.",
+    "button": "Volver al inicio"
   }
 }

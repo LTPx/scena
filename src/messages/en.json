@@ -82,5 +82,10 @@
     "requestInfo": "Request information",
     "nextProduct": "Next product",
     "viewPhoto": "View photo {number}"
+  },
+  "NotFound": {
+    "title": "Page not found",
+    "description": "The page you are looking for doesn't exist or has been moved.",
+    "button": "Back to home"
   }
 }
