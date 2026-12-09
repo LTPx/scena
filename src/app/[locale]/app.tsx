@@ -8,7 +8,6 @@ import { useIsDesktop } from "../hooks/useIsDesktop";
 import { ContactOfficeWp } from "../_interfaces/wordpress-components";
 
 const HIDDEN_FOOTER_PREFIX_ROUTES = ["/contact", "/showrooms"];
-const HIDDEN_FOOTER_DESKTOP_PREFIX_ROUTES = ["/outlet"];
 
 interface Props {
   children: React.ReactNode;
@@ -28,14 +27,10 @@ function App({ children, offices }: Props) {
 
   const isPressIndex = /^\/press\/?$/.test(pathname);
   const isServiceDetail = /^\/services\/[^/]+/.test(pathname);
+  const isOutletDetail = /^\/outlet\/[^/]+/.test(pathname);
 
   const hiddenOnDesktop =
-    isDesktop === true &&
-    (HIDDEN_FOOTER_DESKTOP_PREFIX_ROUTES.some((route) =>
-      startsWithRoute(pathname, route),
-    ) ||
-      isPressIndex ||
-      isServiceDetail);
+    isDesktop === true && (isOutletDetail || isPressIndex || isServiceDetail);
 
   const hideFooter = hiddenEverywhere || hiddenOnDesktop;
 

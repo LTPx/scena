@@ -51,25 +51,20 @@ export default function OutletPageMobile({ data }: Props) {
         </div>
       </div>
 
-      <div
-        className="
-          hide-scrollbar mt-6 flex snap-x snap-mandatory gap-2
-          overflow-x-auto overscroll-x-contain px-[15px] scroll-pl-[15px]
-        "
-      >
+      <div className="mt-6 grid grid-cols-1 gap-2 px-[15px] min-[480px]:grid-cols-2">
         {filteredProducts.map((product) => (
           <Link
             key={product.id}
             href={`/outlet/${product.slug}`}
-            className="flex w-[85vw] max-w-[420px] flex-shrink-0 snap-start flex-col bg-white pb-5"
+            className="flex min-w-0 flex-col bg-white pb-5"
           >
-            <div className="relative h-[384px] w-full">
+            <div className="relative aspect-[4/5] w-full">
               <Image
                 src={product.image.url}
                 alt={product.image.alt || product.name}
                 fill
-                sizes="85vw"
-                className="object-contain p-8"
+                sizes="(min-width: 480px) 50vw, 100vw"
+                className="object-contain p-4"
               />
             </div>
 
