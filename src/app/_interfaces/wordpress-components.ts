@@ -191,11 +191,18 @@ export interface ProjectImageBlockWp {
 
 export type ProjectContentBlockWp = ProjectImageBlockWp;
 
+export interface ProjectHeroVideoWp {
+  url: string;
+}
+
 export interface ProjectDetailWp {
   slug: string;
   title: string;
   categories: ProjectCategoryWp[];
   hero_image: ImageAcf;
+  hero_video?: ProjectHeroVideoWp | null;
+  hero_video_mobile?: ProjectHeroVideoWp | null;
+  hero_video_poster?: ImageAcf | null;
   information: ProjectMetaItemWp[];
   headline: string;
   description: string;
@@ -298,4 +305,3 @@ export interface YoastSeoWp {
   twitter_desc?: string;
   twitter_image?: string;
 }
-

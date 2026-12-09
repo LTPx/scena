@@ -1,22 +1,39 @@
 "use client";
 
 import { MediaFileWp } from "../_interfaces/wordpress-components";
+import ProjectHeroVideo from "./ProjectHeroVideo";
 
 interface Props {
   children?: React.ReactElement;
   className?: string;
   media?: MediaFileWp;
   img?: string;
+  heroVideo?: {
+    url: string;
+    mobileUrl?: string;
+    posterUrl?: string;
+    posterAlt?: string;
+  };
 }
 
 export function Cover(props: Props) {
-  const { children, className = "", media, img } = props;
+  const { children, className = "", media, img, heroVideo } = props;
 
   const mediaClassName = `${className} h-[550px] w-full object-cover lg:h-[100dvh]`;
 
   return (
     <div className="cover-video-container relative">
-      {img && <img src={img} alt="" className={mediaClassName} />}
+      {heroVideo ? (
+        <ProjectHeroVideo
+          videoUrl={heroVideo.url}
+          videoMobileUrl={heroVideo.mobileUrl}
+          posterUrl={heroVideo.posterUrl}
+          posterAlt={heroVideo.posterAlt}
+          className={mediaClassName}
+        />
+      ) : (
+        img && <img src={img} alt="" className={mediaClassName} />
+      )}
 
       {media?.type === "video" && (
         <video

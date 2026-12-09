@@ -49,10 +49,19 @@ export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
 
   let imageCount = 0;
 
+  const heroVideo = data.hero_video?.url
+    ? {
+        url: data.hero_video.url,
+        mobileUrl: data.hero_video_mobile?.url,
+        posterUrl: data.hero_video_poster?.url ?? data.hero_image?.url,
+        posterAlt: data.hero_video_poster?.alt ?? data.title,
+      }
+    : undefined;
+
   return (
     <article data-header-theme="light" className="w-full">
       <div data-header-theme="dark">
-        <Cover img={data.hero_image.url}>
+        <Cover img={data.hero_image.url} heroVideo={heroVideo}>
           <Grid className="absolute inset-x-0 top-[24px] w-full items-center">
             <h1 className={`${COLS.projectsTitle} headline-1 text-[#F6F5F1]`}>
               {data.title}
