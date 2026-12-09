@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { ProjectContentBlockWp } from "@/app/_interfaces/wordpress-components";
 import FeaturedProjects from "../FeaturedProjects";
+import ProjectHeroVideo from "../ProjectHeroVideo";
 import { ProjectDetailProps, useProjectDetail } from "./useProjectDetail";
 
 const HERO_GRADIENT =
@@ -34,17 +35,32 @@ function ContentBlock({ block }: { block: ProjectContentBlockWp }) {
 export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
   useProjectDetail(data);
 
+  const hasVideo = !!data.hero_video?.url;
+  const poster = hasVideo
+    ? (data.hero_video_poster ?? data.hero_image)
+    : data.hero_image;
+
   return (
     <article data-header-theme="light" className="w-full">
       <div data-header-theme="dark" className="relative h-dvh w-full">
         <Image
-          src={data.hero_image.url}
-          alt={data.hero_image.alt || data.title}
+          src={poster.url}
+          alt={poster.alt || data.title}
           fill
           priority
           sizes="100vw"
           className="object-cover"
         />
+
+        {hasVideo && (
+          <ProjectHeroVideo
+            videoUrl={data.hero_video!.url}
+            videoMobileUrl={data.hero_video_mobile?.url}
+            posterUrl={poster.url}
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+
         <div
           aria-hidden
           className="absolute inset-0"
@@ -70,9 +86,9 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
         </div>
 
         <div className="mt-[40px] flex flex-col gap-[40px]">
-          <p className="font-[Gellix] text-[30px] font-normal not-italic leading-[100%] tracking-[0%] text-[#A89572]">
+          <h2 className="font-[Gellix] text-[30px] font-normal not-italic leading-[100%] tracking-[0%] text-[#A89572]">
             {data.headline}
-          </p>
+          </h2>
           <div
             className="font-[Gellix] text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]"
             dangerouslySetInnerHTML={{ __html: data.description }}

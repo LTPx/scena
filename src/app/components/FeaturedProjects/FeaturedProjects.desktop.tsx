@@ -1,13 +1,20 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView, useScroll, useTransform } from "framer-motion";
+import {
+  motion,
+  useInView,
+  useScroll,
+  useTransform,
+  useMotionValueEvent,
+} from "framer-motion";
 import Image from "next/image";
 
 import { ProjectHomeWp } from "../../_interfaces/wordpress-components";
 import { colSpanWidth, offsetForColumn, GRID_MARGIN_PX } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import TypewriterText from "../TypewriterText";
+import ScrollDots from "../ScrollDots";
 import { Link } from "@/navigation";
 
 interface Props {
@@ -40,6 +47,7 @@ export default function FeaturedProjectsDesktop({
   const [travelDistance, setTravelDistance] = useState(0);
   const [trackFraction, setTrackFraction] = useState(1);
   const [wrapperHeight, setWrapperHeight] = useState(0);
+  const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
     const measure = () => {
@@ -81,6 +89,17 @@ export default function FeaturedProjectsDesktop({
     [0, trackFraction],
     [0, -travelDistance],
   );
+
+  const dotProgress = useTransform(
+    scrollYProgress,
+    [0, trackFraction],
+    [0, Math.max(projects.length - 1, 0)],
+    { clamp: true },
+  );
+
+  useMotionValueEvent(dotProgress, "change", (v) => {
+    setActiveIndex(Math.round(v));
+  });
 
   const startOffset = offsetForColumn(CARD_START_COL);
   const cardWidth = colSpanWidth(CARD_SPAN);
@@ -140,10 +159,7 @@ export default function FeaturedProjectsDesktop({
                 />
 
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/50 to-transparent" />
-                <span
-                  className="absolute bottom-8 left-8 headline-1 text-[#F6F5F1] text-balance"
-                  style={{ maxWidth: `calc(${tagsLeftOffset} - 32px - 16px)` }}
-                >
+                <span className="absolute bottom-8 left-8 headline-1 text-[#F6F5F1]">
                   {project.title}
                 </span>
               </Link>
@@ -170,6 +186,12 @@ export default function FeaturedProjectsDesktop({
             className="h-full flex-shrink-0"
           />
         </motion.div>
+
+        <ScrollDots
+          count={projects.length}
+          active={activeIndex}
+          className="absolute bottom-[14px] left-1/2 -translate-x-1/2"
+        />
       </div>
     </div>
   );

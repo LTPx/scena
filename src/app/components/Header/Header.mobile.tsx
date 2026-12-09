@@ -39,16 +39,21 @@ export default function HeaderMobile() {
   const tFooter = useTranslations("Footer");
 
   const pathname = usePathname();
-  const { hidden: scrollHidden, hasScrolled } = useHideOnScroll(
-    isOpen,
-    pathname,
-  );
+  const {
+    hidden: scrollHidden,
+    hasScrolled,
+    scrolled,
+  } = useHideOnScroll(isOpen, pathname);
   const barHidden = introPlaying || scrollHidden;
   const barTransition: Transition = introPlaying
     ? { duration: 0 }
     : hasScrolled || pathname !== "/"
       ? { duration: 0.3, ease: "easeOut" }
       : INTRO_REVEAL_TRANSITION;
+
+  const overLight = logoVariant === "brown" || menuVariant === "brown";
+  const showGradient = scrolled && overLight && !barHidden;
+
   const [openItem, setOpenItem] = useState<string | null>(null);
 
   useEffect(() => {
@@ -68,8 +73,25 @@ export default function HeaderMobile() {
         initial={false}
         animate={{ y: barHidden ? "-100%" : "0%" }}
         transition={barTransition}
-        className="flex items-center justify-between px-[15px] py-6"
+        className="relative isolate flex items-center justify-between px-[15px] py-6"
       >
+        <div
+          aria-hidden
+          className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[92px] transition-opacity duration-[600ms] ease-in-out"
+          style={{
+            opacity: showGradient ? 1 : 0,
+            background: `linear-gradient(
+      to bottom,
+      rgba(246,245,241,1) 0%,
+      rgba(246,245,241,0.92) 20%,
+      rgba(246,245,241,0.7) 40%,
+      rgba(246,245,241,0.4) 60%,
+      rgba(246,245,241,0.15) 80%,
+      rgba(246,245,241,0) 100%
+    )`,
+          }}
+        />
+
         <Link
           ref={logoRef}
           href="/"

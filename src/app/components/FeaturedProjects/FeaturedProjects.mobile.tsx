@@ -1,12 +1,13 @@
 "use client";
 
-import { useRef } from "react";
+import { useCallback, useRef, useState } from "react";
 import Image from "next/image";
 import { useInView } from "framer-motion";
 
 import { ProjectHomeWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
 import TypewriterText from "../TypewriterText";
+import ScrollDots from "../ScrollDots";
 import { getAspectRatioNumber } from "../Gallery/aspect";
 import { Link } from "@/navigation";
 import { useStickyHorizontal } from "../Projects-Page/useStickyHorizontal";
@@ -32,9 +33,21 @@ export default function FeaturedProjectsMobile({
   const stickyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const visibleCount = projects.filter((p) => p.feature_image?.url).length;
+
+  const handleProgress = useCallback(
+    (progress: number) => {
+      setActiveIndex(Math.round(progress * Math.max(visibleCount - 1, 0)));
+    },
+    [visibleCount],
+  );
+
   useStickyHorizontal(wrapperRef, stickyRef, trackRef, null, [projects], {
     speed: 0.9,
     center: true,
+    onProgress: handleProgress,
   });
 
   return (
@@ -109,6 +122,12 @@ export default function FeaturedProjectsMobile({
             <div aria-hidden className="w-4 flex-shrink-0" />
           </div>
         </div>
+
+        <ScrollDots
+          count={visibleCount}
+          active={activeIndex}
+          className="mx-auto mt-6"
+        />
       </div>
     </section>
   );

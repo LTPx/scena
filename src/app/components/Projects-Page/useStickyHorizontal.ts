@@ -1,10 +1,11 @@
 "use client";
 
-import { useEffect, type RefObject } from "react";
+import { useEffect, useRef, type RefObject } from "react";
 
 interface Options {
   speed?: number;
   center?: boolean;
+  onProgress?: (progress: number) => void;
 }
 
 export function useStickyHorizontal(
@@ -13,8 +14,11 @@ export function useStickyHorizontal(
   trackRef: RefObject<HTMLElement | null>,
   contentHeight: number | null,
   deps: ReadonlyArray<unknown> = [],
-  { speed = 0.9, center = false }: Options = {},
+  { speed = 0.9, center = false, onProgress }: Options = {},
 ) {
+  const onProgressRef = useRef(onProgress);
+  onProgressRef.current = onProgress;
+
   useEffect(() => {
     const wrapper = wrapperRef.current;
     const sticky = stickyRef.current;
@@ -33,6 +37,7 @@ export function useStickyHorizontal(
         scrollDistance > 0 ? (stickyTop - rect.top) / scrollDistance : 0;
       const progress = Math.min(1, Math.max(0, p));
       track.style.transform = `translate3d(${-progress * travel}px,0,0)`;
+      onProgressRef.current?.(progress);
     };
 
     const measure = () => {

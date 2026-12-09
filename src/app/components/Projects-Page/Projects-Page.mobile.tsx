@@ -1,11 +1,12 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
 import { ProjectsPageProps, useProjectsFilter } from "./useProjectsFilter";
 import { useStickyHorizontal } from "./useStickyHorizontal";
 import { getAspectRatioNumber } from "../Gallery/aspect";
+import ScrollDots from "../ScrollDots";
 import { useTranslations } from "next-intl";
 
 const IMAGE_OVERLAY_GRADIENT =
@@ -30,13 +31,26 @@ export default function ProjectsPageMobile({
   const stickyRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
 
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const visibleCount = filteredProjects.filter(
+    (p) => p.feature_image?.url,
+  ).length;
+
+  const handleProgress = useCallback(
+    (progress: number) => {
+      setActiveIndex(Math.round(progress * Math.max(visibleCount - 1, 0)));
+    },
+    [visibleCount],
+  );
+
   useStickyHorizontal(
     wrapperRef,
     stickyRef,
     trackRef,
     null,
     [filteredProjects],
-    { speed: 0.9, center: true },
+    { speed: 0.9, center: true, onProgress: handleProgress },
   );
 
   useEffect(() => {
@@ -131,6 +145,12 @@ export default function ProjectsPageMobile({
               })}
             </div>
           </div>
+
+          <ScrollDots
+            count={visibleCount}
+            active={activeIndex}
+            className="mx-auto mt-6"
+          />
         </div>
       </div>
     </div>

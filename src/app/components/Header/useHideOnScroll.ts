@@ -6,10 +6,12 @@ const TOP_OFFSET_PX = 10;
 export function useHideOnScroll(disabled = false, resetKey?: string) {
   const [hidden, setHidden] = useState(false);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const lastYRef = useRef(0);
 
   useEffect(() => {
     setHidden(false);
+    setScrolled(window.scrollY > TOP_OFFSET_PX);
     lastYRef.current = window.scrollY;
   }, [resetKey]);
 
@@ -27,6 +29,8 @@ export function useHideOnScroll(disabled = false, resetKey?: string) {
       const maxY = document.documentElement.scrollHeight - window.innerHeight;
       const y = Math.min(Math.max(window.scrollY, 0), Math.max(maxY, 0));
       const diff = y - lastYRef.current;
+
+      setScrolled(y > TOP_OFFSET_PX);
 
       if (y <= TOP_OFFSET_PX) {
         setHidden(false);
@@ -51,5 +55,5 @@ export function useHideOnScroll(disabled = false, resetKey?: string) {
     return () => window.removeEventListener("scroll", onScroll);
   }, [disabled]);
 
-  return { hidden, hasScrolled };
+  return { hidden, hasScrolled, scrolled };
 }
