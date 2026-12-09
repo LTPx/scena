@@ -8,6 +8,7 @@ import Grid, { COLS, colSpanWidth } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "./socialLinks";
+import { openCookieSettings } from "../CookieBanner/consent";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -205,9 +206,7 @@ function RightInfo() {
         <button
           type="button"
           className="cursor-pointer"
-          onClick={() =>
-            window.dispatchEvent(new Event("open-cookie-settings"))
-          }
+          onClick={openCookieSettings}
         >
           {t("cookieSettings")}
         </button>

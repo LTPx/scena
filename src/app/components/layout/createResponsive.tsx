@@ -1,4 +1,3 @@
-// components/layout/createResponsive.tsx
 "use client";
 
 import type { ComponentType } from "react";

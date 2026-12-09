@@ -294,6 +294,29 @@ body {
   .heading-section-title {
     @apply font-[Gellix] text-[30px] font-normal not-italic leading-[110%] tracking-[0%];
   }
+
+  .btn-cookie {
+    @apply inline-flex h-[35px] w-fit flex-auto items-center justify-center rounded-full px-4 py-[5px] whitespace-nowrap text-[14px] font-normal not-italic leading-[100%] tracking-normal transition-colors duration-200;
+
+    font-family: Gellix, sans-serif;
+    background-color: #FFFFFF;
+    color: #A89572;
+    cursor: pointer;
+  }
+
+  .btn-cookie-default {
+    background-color: #FFFFFF;
+    color: #A89572;
+  }
+
+  .btn-cookie-active {
+    background-color: #A89572;
+    color: #F6F5F1;
+  }
+
+  .btn-cookie:hover {
+    opacity: 0.85;
+  }
 }
 
 .bg-body {

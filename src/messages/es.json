@@ -84,5 +84,35 @@
     "title": "Página no encontrada",
     "description": "La página que buscas no existe o ha sido movida.",
     "button": "Volver al inicio"
+  },
+  "Cookies": {
+    "ariaLabel": "Aviso de cookies",
+    "title": "Tu privacidad, <em>a tu medida</em>",
+    "description": "Usamos cookies propias para que la web funcione y, solo si lo aceptas, cookies de Microsoft Clarity y Meta para saber cómo se usa y medir nuestros anuncios. Más información en la <link>Política de cookies</link>.",
+    "note": "Guardamos tu elección 13 meses. Puedes cambiarla cuando quieras desde «Configurar cookies», al pie de la página.",
+    "accept": "Aceptar",
+    "reject": "Denegar",
+    "configure": "Configurar",
+    "chooseTitle": "Elige <em>qué cookies aceptas</em>",
+    "back": "← Volver",
+    "save": "Guardar configuración",
+    "alwaysActive": "Siempre activas",
+    "panelNote": "Nada viene marcado: solo se activa lo que elijas.",
+    "footerLink": "Configurar cookies",
+    "technical": {
+      "title": "Técnicas",
+      "description": "Necesarias para que la web funcione y recuerde tu idioma y tu elección de cookies."
+    },
+    "analytics": {
+      "title": "Analíticas",
+      "description": "Con Microsoft Clarity vemos de forma anónima cómo se navega por la web, para mejorarla. Estos datos no se usan para publicidad."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "description": "Meta Pixel mide los resultados de nuestros anuncios en Facebook e Instagram y nos permite mostrarte publicidad de scena."
+    },
+    "acceptAll": "Aceptar todas",
+    "rejectAll": "Rechazar todas",
+    "configureCookies": "Configurar cookies"
   }
 }

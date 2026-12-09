@@ -2,11 +2,18 @@ import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getMessages } from "next-intl/server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import Script from "next/script";
 import { routing } from "@/routing";
 import { SITE_URL } from "@/app/_services/seo";
 import { getContactPage } from "@/app/_services/api";
 import "./globals.css";
 import App from "./app";
+import CookieBanner from "../components/CookieBanner";
+import {
+  GTM_ID,
+  consentDefaultScript,
+  gtmScript,
+} from "../components/CookieBanner/gtm";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -37,9 +44,31 @@ export default async function LocaleLayout({
 
   return (
     <html lang={locale}>
+      <head>
+        <Script
+          id="consent-default"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: consentDefaultScript }}
+        />
+        <Script
+          id="gtm"
+          strategy="beforeInteractive"
+          dangerouslySetInnerHTML={{ __html: gtmScript }}
+        />
+      </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+          />
+        </noscript>
+
         <NextIntlClientProvider locale={locale} messages={messages}>
           <App offices={offices}>{children}</App>
+          <CookieBanner />
         </NextIntlClientProvider>
       </body>
     </html>

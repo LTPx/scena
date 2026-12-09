@@ -84,5 +84,35 @@
     "title": "Seite nicht gefunden",
     "description": "Die gesuchte Seite existiert nicht oder wurde verschoben.",
     "button": "Zurück zur Startseite"
+  },
+  "Cookies": {
+    "ariaLabel": "Cookie-Hinweis",
+    "title": "Ihre Privatsphäre, <em>nach Maß</em>",
+    "description": "Wir verwenden eigene Cookies, damit die Website funktioniert, und, nur wenn Sie zustimmen, Cookies von Microsoft Clarity und Meta, um zu sehen, wie die Website genutzt wird, und unsere Anzeigen zu messen. Mehr in unserer <link>Cookie-Richtlinie</link>.",
+    "note": "Wir speichern Ihre Auswahl 13 Monate. Sie können sie jederzeit über «Cookie-Einstellungen» unten auf der Seite ändern.",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen",
+    "configure": "Konfigurieren",
+    "chooseTitle": "Wählen Sie <em>Ihre Cookies</em>",
+    "back": "← Zurück",
+    "save": "Einstellungen speichern",
+    "alwaysActive": "Immer aktiv",
+    "panelNote": "Nichts ist vorausgewählt: Aktiviert wird nur, was Sie wählen.",
+    "footerLink": "Cookie-Einstellungen",
+    "technical": {
+      "title": "Technisch notwendig",
+      "description": "Erforderlich, damit die Website funktioniert und sich Ihre Sprache und Cookie-Auswahl merkt."
+    },
+    "analytics": {
+      "title": "Analyse",
+      "description": "Mit Microsoft Clarity sehen wir anonym, wie die Website genutzt wird, um sie zu verbessern. Diese Daten werden nicht für Werbung verwendet."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "description": "Meta Pixel misst die Ergebnisse unserer Anzeigen auf Facebook und Instagram und ermöglicht es uns, Ihnen Werbung von scena zu zeigen."
+    },
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "configureCookies": "Cookie-Einstellungen"
   }
 }

@@ -87,5 +87,35 @@
     "title": "Page not found",
     "description": "The page you are looking for doesn't exist or has been moved.",
     "button": "Back to home"
+  },
+  "Cookies": {
+    "ariaLabel": "Cookie notice",
+    "title": "Your privacy, <em>made to measure</em>",
+    "description": "We use our own cookies to make the website work and, only if you accept them, cookies from Microsoft Clarity and Meta to see how the site is used and measure our ads. More in our <link>Cookie policy</link>.",
+    "note": "We keep your choice for 13 months. You can change it at any time from «Cookie settings» at the bottom of the page.",
+    "accept": "Accept",
+    "reject": "Deny",
+    "configure": "Configure",
+    "chooseTitle": "Choose <em>which cookies you accept</em>",
+    "back": "← Back",
+    "save": "Save settings",
+    "alwaysActive": "Always active",
+    "panelNote": "Nothing is ticked: only what you choose is activated.",
+    "footerLink": "Cookie settings",
+    "technical": {
+      "title": "Technical",
+      "description": "Needed for the website to work and to remember your language and your cookie choice."
+    },
+    "analytics": {
+      "title": "Analytics",
+      "description": "Microsoft Clarity shows us anonymously how people browse the website, so we can improve it. This data is not used for advertising."
+    },
+    "marketing": {
+      "title": "Marketing",
+      "description": "Meta Pixel measures the results of our ads on Facebook and Instagram and allows us to show you scena advertising."
+    },
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "configureCookies": "Cookie settings"
   }
 }
