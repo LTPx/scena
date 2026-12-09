@@ -18,7 +18,7 @@ export default function FooterMobile({ offices }: Props) {
   return (
     <footer className="relative isolate flex min-h-[850px] flex-col overflow-hidden px-[15px] pb-[20px] pt-[30px] font-sans text-white">
       <Image
-        src="/footer-bg.png"
+        src="/footer-background.png"
         alt=""
         fill
         sizes="100vw"

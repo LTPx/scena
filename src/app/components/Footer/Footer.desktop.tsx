@@ -233,7 +233,7 @@ export default function FooterDesktop({ offices }: Props) {
   return (
     <footer className="relative h-[100dvh] w-screen max-w-none overflow-hidden py-10 text-white md:py-[40px] font-sans">
       <Image
-        src="/footer-bg.png"
+        src="/footer-background.png"
         alt="footer-background"
         fill
         sizes="100vw"
