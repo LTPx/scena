@@ -7,6 +7,7 @@ import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "./socialLinks";
 import NewsletterForm from "./NewsletterForm";
+import { openCookieSettings } from "../CookieBanner/consent";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -115,9 +116,7 @@ export default function FooterMobile({ offices }: Props) {
             <button
               type="button"
               className="cursor-pointer text-left"
-              onClick={() =>
-                window.dispatchEvent(new Event("open-cookie-settings"))
-              }
+              onClick={openCookieSettings}
             >
               {t("cookieSettings")}
             </button>

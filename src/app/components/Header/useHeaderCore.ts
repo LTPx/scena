@@ -178,6 +178,7 @@ export function useHeaderCore() {
     menuVariant:
       menuTheme === "light" ? ("brown" as const) : ("white" as const),
     logoHidden,
+    updateTheme,
     openMenu,
     closeMenu,
   };

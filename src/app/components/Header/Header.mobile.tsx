@@ -29,6 +29,7 @@ export default function HeaderMobile() {
     menuButtonRef,
     logoVariant,
     menuVariant,
+    updateTheme,
     openMenu,
     closeMenu,
   } = useHeaderCore();
@@ -73,6 +74,7 @@ export default function HeaderMobile() {
         initial={false}
         animate={{ y: barHidden ? "-100%" : "0%" }}
         transition={barTransition}
+        onAnimationComplete={updateTheme}
         className="relative isolate flex items-center justify-between px-[15px] py-6"
       >
         <div

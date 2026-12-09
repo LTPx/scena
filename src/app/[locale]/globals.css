@@ -376,19 +376,29 @@ body {
   }
 }
 
-.legal-title {
-  font-family: "Quadrant Text", serif;
+.legal-title,
+.legal-content h2,
+.legal-content h3 {
+  font-family: Gellix, sans-serif;
   font-weight: 400;
-  font-size: clamp(36px, 5vw, 60px);
-  line-height: 100%;
+  font-style: normal;
+  font-size: 38px;
+  line-height: 120%;
+  letter-spacing: -0.02em;
   color: #a89572;
+}
+
+.legal-title {
+  hyphens: auto;
+  overflow-wrap: break-word;
 }
 
 .legal-content {
   font-family: Gellix, sans-serif;
   font-weight: 400;
   font-size: 16px;
-  line-height: 150%;
+  line-height: 135%;
+  letter-spacing: 0;
   color: #a89572;
 }
 
@@ -400,23 +410,9 @@ body {
   margin-bottom: 1.25rem;
 }
 
-.legal-content h2 {
-  font-family: Gellix, sans-serif;
-  font-weight: 400;
-  font-size: 30px;
-  line-height: 110%;
-  letter-spacing: -0.02em;
-  color: #a89572;
-  margin: 3rem 0 1rem;
-}
-
+.legal-content h2,
 .legal-content h3 {
-  font-family: Gellix, sans-serif;
-  font-weight: 400;
-  font-size: 20px;
-  line-height: 120%;
-  color: #a89572;
-  margin: 2rem 0 0.75rem;
+  margin: 3rem 0 1.5rem;
 }
 
 .legal-content ul,

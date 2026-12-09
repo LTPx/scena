@@ -64,7 +64,10 @@ export default function CookieBanner() {
   const onPrimaryLeft = () => (open ? decide(prefs) : setOpen(true));
 
   const back = () => {
-    if (readConsent()) setVisible(false);
+    const saved = readConsent();
+    if (saved) {
+      setPrefs({ analytics: saved.analytics, marketing: saved.marketing });
+    }
     setOpen(false);
   };
 
