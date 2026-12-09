@@ -9,6 +9,7 @@ import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "./socialLinks";
 import { openCookieSettings } from "../CookieBanner/consent";
+import NewsletterForm from "./NewsletterForm";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -249,7 +250,7 @@ export default function FooterDesktop({ offices }: Props) {
       >
         <div
           className={`${COLS.footerCta} row-start-1 flex min-h-0 flex-col self-start`}
-          style={{ gap: px(140) }}
+          style={{ gap: px(70) }}
         >
           <div>
             <h2
@@ -269,22 +270,12 @@ export default function FooterDesktop({ offices }: Props) {
             </Link>
           </div>
 
-          <form className="max-w-md" onSubmit={(e) => e.preventDefault()}>
-            <p
-              className="color-text-footer"
-              style={{ fontSize: `max(14px, ${px(20)})`, marginBottom: px(12) }}
-            >
-              {t("newsletterLabel")}
-            </p>
-            <input
-              type="email"
-              placeholder={t("emailPlaceholder")}
-              className="w-full border-b border-white/60 bg-transparent pb-2 text-[12px] placeholder-white/70 outline-none focus:border-white"
-            />
-            <button type="submit" className="cursor-pointer mt-4 btn-gellix">
-              {t("send")}
-            </button>
-          </form>
+          <NewsletterForm
+            labelStyle={{
+              fontSize: `max(14px, ${px(20)})`,
+              marginBottom: px(12),
+            }}
+          />
         </div>
 
         <div

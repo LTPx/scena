@@ -37,7 +37,13 @@
     "legalNotice": "Aviso legal",
     "cookieSettings": "Configurar cookies",
     "cookies": "Política de cookies",
-    "designBy": "Diseño de"
+    "designBy": "Diseño de",
+    "newsletterConsent": "Acepto recibir la newsletter.",
+    "newsletterPrivacy": "Usaremos tu correo solo para enviarte la newsletter. Consulta la <link>política de privacidad</link>.",
+    "newsletterSending": "Enviando…",
+    "newsletterSuccess": "Gracias, hemos recibido tu suscripción.",
+    "newsletterError": "No hemos podido completar la suscripción. Inténtalo más tarde.",
+    "newsletterTooMany": "Demasiados intentos. Prueba en unos minutos."
   },
   "Contact": {
     "ctaTitle": "¿Te apasiona la\ntecnología y su integración\nen la arquitectura?",

@@ -40,7 +40,13 @@
     "legalNotice": "Legal Notice",
     "cookieSettings": "Cookie Settings",
     "cookies": "Cookies",
-    "designBy": "Design by"
+    "designBy": "Design by",
+    "newsletterConsent": "I agree to receive the newsletter.",
+    "newsletterPrivacy": "We will only use your email to send you the newsletter. See our <link>privacy policy</link>.",
+    "newsletterSending": "Sending…",
+    "newsletterSuccess": "Thank you, we have received your subscription.",
+    "newsletterError": "We couldn’t complete your subscription. Please try again later.",
+    "newsletterTooMany": "Too many attempts. Please try again in a few minutes."
   },
   "Contact": {
     "ctaTitle": "Are you passionate about\ntechnology and its integration\ninto architecture?",

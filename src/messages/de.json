@@ -37,7 +37,13 @@
     "legalNotice": "Impressum",
     "cookieSettings": "Cookies konfigurieren",
     "cookies": "Cookies",
-    "designBy": "Design von"
+    "designBy": "Design von",
+    "newsletterConsent": "Ich möchte den Newsletter erhalten.",
+    "newsletterPrivacy": "Wir verwenden Ihre E-Mail-Adresse nur für den Newsletter. Siehe <link>Datenschutzerklärung</link>.",
+    "newsletterSending": "Wird gesendet…",
+    "newsletterSuccess": "Vielen Dank, wir haben Ihre Anmeldung erhalten.",
+    "newsletterError": "Die Anmeldung ist fehlgeschlagen. Bitte versuchen Sie es später erneut.",
+    "newsletterTooMany": "Zu viele Versuche. Bitte versuchen Sie es in einigen Minuten erneut."
   },
   "Contact": {
     "ctaTitle": "Begeistern Sie sich für\nTechnologie und ihre Integration\nin die Architektur?",

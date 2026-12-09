@@ -6,6 +6,7 @@ import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
 import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "./socialLinks";
+import NewsletterForm from "./NewsletterForm";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -31,22 +32,10 @@ export default function FooterMobile({ offices }: Props) {
         {t("ctaButton")}
       </Link>
 
-      <form className="mt-[50px]" onSubmit={(e) => e.preventDefault()}>
-        <p className="color-text-footer mb-3 font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-[0%]">
-          {t("newsletterLabel")}
-        </p>
-        <input
-          type="email"
-          placeholder={t("emailPlaceholder")}
-          className="w-full border-b border-white/60 bg-transparent pb-2 font-[Gellix] text-[12px] font-normal not-italic leading-[100%] tracking-[0%] placeholder-white/70 outline-none focus:border-white"
-        />
-        <button
-          type="submit"
-          className="btn-gellix mt-[20px] cursor-pointer text-btn-footer-mobile"
-        >
-          {t("send")}
-        </button>
-      </form>
+      <NewsletterForm
+        className="mt-[50px]"
+        labelStyle={{ fontSize: 20, lineHeight: 1, marginBottom: 12 }}
+      />
 
       <div
         className="

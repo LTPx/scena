@@ -103,9 +103,7 @@ export default function HeroDesktop({ heroPage }: HeroProps) {
                   transform: `translateY(${-150 * titleHideProgress}%)`,
                 }}
               >
-                The art of living
-                <br />
-                technology
+                Living technology
               </h1>
             </motion.div>
           </Grid>
