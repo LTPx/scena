@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 interface Props {
   videoUrl: string;
@@ -17,18 +17,34 @@ export default function ProjectHeroVideo({
   posterAlt = "",
   className = "",
 }: Props) {
+  const videoRef = useRef<HTMLVideoElement>(null);
+  const [src, setSrc] = useState<string | null>(null);
   const [reducedMotion, setReducedMotion] = useState<boolean | null>(null);
 
   useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
-    setReducedMotion(mq.matches);
+    const rm = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const mobile = window.matchMedia("(max-width: 1023px)");
+
+    setReducedMotion(rm.matches);
+
+    setSrc(mobile.matches && videoMobileUrl ? videoMobileUrl : videoUrl);
 
     const onChange = (e: MediaQueryListEvent) => setReducedMotion(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+    rm.addEventListener("change", onChange);
+    return () => rm.removeEventListener("change", onChange);
+  }, [videoUrl, videoMobileUrl]);
 
-  if (reducedMotion !== false) {
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v || !src) return;
+
+    v.muted = true;
+    v.setAttribute("muted", "");
+    v.setAttribute("playsinline", "");
+    v.play().catch(() => {});
+  }, [src, reducedMotion]);
+
+  if (reducedMotion !== false || !src) {
     return posterUrl ? (
       <img src={posterUrl} alt={posterAlt} className={className} />
     ) : null;
@@ -36,6 +52,9 @@ export default function ProjectHeroVideo({
 
   return (
     <video
+      ref={videoRef}
+      key={src}
+      src={src}
       className={className}
       autoPlay
       muted
@@ -44,15 +63,6 @@ export default function ProjectHeroVideo({
       preload="auto"
       poster={posterUrl}
       aria-hidden="true"
-    >
-      {videoMobileUrl && (
-        <source
-          src={videoMobileUrl}
-          type="video/mp4"
-          media="(max-width: 1023px)"
-        />
-      )}
-      <source src={videoUrl} type="video/mp4" />
-    </video>
+    />
   );
 }

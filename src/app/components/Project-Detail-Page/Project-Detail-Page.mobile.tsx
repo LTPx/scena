@@ -42,7 +42,7 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
 
   return (
     <article data-header-theme="light" className="w-full">
-      <div data-header-theme="dark" className="relative h-dvh w-full">
+      <div data-header-theme="dark" className="relative h-svh w-full">
         <Image
           src={poster.url}
           alt={poster.alt || data.title}
@@ -51,7 +51,6 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
           sizes="100vw"
           className="object-cover"
         />
-
         {hasVideo && (
           <ProjectHeroVideo
             videoUrl={data.hero_video!.url}
@@ -60,7 +59,6 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-
         <div
           aria-hidden
           className="absolute inset-0"
