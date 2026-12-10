@@ -71,7 +71,7 @@ export default function OutletPageDesktop({ data }: Props) {
           <Link
             key={product.id}
             href={`/outlet/${product.slug}`}
-            className="flex min-w-0 flex-col bg-white"
+            className="group flex min-w-0 flex-col bg-white focus-visible:outline-none"
           >
             <div className="relative aspect-[4/5] w-full overflow-hidden">
               <Image
@@ -79,15 +79,15 @@ export default function OutletPageDesktop({ data }: Props) {
                 alt={product.image.alt || product.name}
                 fill
                 sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-contain p-8"
+                className="object-contain p-8 motion-safe:transition-transform motion-safe:duration-700 motion-safe:ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04] group-focus-visible:scale-[1.04]"
               />
             </div>
 
             <div className="flex flex-col gap-1 px-[20px] pb-[20px]">
-              <p className="font-sans text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572]">
+              <p className="font-sans text-[16px] font-normal leading-[135%] text-[#A89572] underline decoration-transparent decoration-[0.5px] underline-offset-4 transition-[text-decoration-color] duration-500 group-hover:decoration-[#A89572] group-focus-visible:decoration-[#A89572]">
                 {product.name}
               </p>
-              <p className="font-sans text-[16px] font-normal not-italic leading-[135%] tracking-[0%] text-[#A89572] opacity-50">
+              <p className="font-sans text-[16px] font-normal leading-[135%] text-[#A89572] opacity-50 transition-opacity duration-500 group-hover:opacity-80">
                 <span className="line-through">
                   {t("original")} {product.original_price}
                 </span>{" "}
