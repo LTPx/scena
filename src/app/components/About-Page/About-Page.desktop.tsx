@@ -140,7 +140,7 @@ export default function AboutPageDesktop({ data }: Props) {
             initial={{ y: "-150%" }}
             animate={{ y: "0%" }}
             transition={INTRO_REVEAL_TRANSITION}
-            className="headline-1 text-[#A89572]"
+            className="headline-1 whitespace-pre-line text-[#A89572]"
           >
             {data.title}
           </motion.h1>

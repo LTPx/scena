@@ -20,7 +20,7 @@ interface GalleryProps {
 
 const VH_PER_100VW_TRAVEL = 130;
 const GALLERY_TRACK_OFFSET = offsetForColumn(1);
-const GALLERY_GAP_PX = 10;
+const GALLERY_GAP_PX = 8;
 const END_SPACER_WIDTH = Math.max(GRID_MARGIN_PX - GALLERY_GAP_PX, 0);
 
 export default function GalleryDesktop({ gallery, title }: GalleryProps) {
@@ -81,7 +81,7 @@ export default function GalleryDesktop({ gallery, title }: GalleryProps) {
         <motion.div
           ref={trackRef}
           style={{ x: trackX, paddingLeft: GALLERY_TRACK_OFFSET }}
-          className="flex h-full items-center gap-[10px]"
+          className="flex h-full items-center gap-[8px]"
         >
           {gallery.map((item, index) => {
             const image = item.image;

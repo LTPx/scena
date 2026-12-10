@@ -64,7 +64,7 @@ export default function ShowroomsSectionDesktop({ data, speed = 0.6 }: Props) {
   const activeLocation = data.locations[selectedLocation];
 
   return (
-    <section className="relative h-screen w-full overflow-hidden font-gellix">
+    <section className="relative h-screen w-full overflow-hidden bg-background font-gellix">
       <motion.div
         key={selectedLocation}
         ref={trackRef}
@@ -91,12 +91,12 @@ export default function ShowroomsSectionDesktop({ data, speed = 0.6 }: Props) {
                 sizes="(max-width: 768px) 85vw, 45vw"
                 className="object-cover"
               />
+
+              <div className="pointer-events-none absolute inset-0 bg-black/20" />
             </div>
           );
         })}
       </motion.div>
-
-      <div className="pointer-events-none absolute inset-0 bg-black/20" />
 
       <Grid className="pointer-events-none absolute inset-x-0 top-0 py-[25px]">
         <div className={`${COLS.content} pointer-events-auto text-white`}>

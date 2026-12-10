@@ -14,6 +14,8 @@ interface HeroProps {
   heroPage: MediaFileWp[];
 }
 
+const HERO_GAP_PX = 8;
+
 function clamp(value: number, min: number, max: number) {
   return Math.min(Math.max(value, min), max);
 }
@@ -33,7 +35,6 @@ export default function HeroDesktop({ heroPage }: HeroProps) {
       const rect = el.getBoundingClientRect();
       const vh = window.innerHeight;
 
-      // Distancia de scroll que dura el recorrido del carrusel (todas las imágenes/videos)
       const heroImageScrollDistance = (heroPage.length - 1) * vh;
 
       let raw =
@@ -73,7 +74,8 @@ export default function HeroDesktop({ heroPage }: HeroProps) {
 
   if (!heroPage?.length) return null;
 
-  const trackX = -progress * (heroPage.length - 1) * 100;
+  const steps = progress * (heroPage.length - 1);
+  const trackTransform = `translate3d(calc(${-steps} * (100vw + ${HERO_GAP_PX}px)), 0, 0)`;
 
   return (
     <section
@@ -85,7 +87,7 @@ export default function HeroDesktop({ heroPage }: HeroProps) {
       }}
     >
       <div className="sticky top-0 h-screen">
-        <div className="relative h-full w-full overflow-hidden">
+        <div className="relative h-full w-full overflow-hidden bg-background">
           <Grid className="pointer-events-none absolute inset-x-0 top-0 z-10 pt-[37px]">
             <motion.div
               initial={false}
@@ -103,16 +105,16 @@ export default function HeroDesktop({ heroPage }: HeroProps) {
                   transform: `translateY(${-150 * titleHideProgress}%)`,
                 }}
               >
-                Living technology
+                living <br /> technology
               </h1>
             </motion.div>
           </Grid>
 
           <div
-            className="flex h-full"
+            className="flex h-full w-max"
             style={{
-              width: `${heroPage.length * 100}vw`,
-              transform: `translate3d(${trackX}vw, 0, 0)`,
+              gap: `${HERO_GAP_PX}px`,
+              transform: trackTransform,
               willChange: "transform",
             }}
           >

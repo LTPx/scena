@@ -101,7 +101,7 @@ export default function HeroMobile({ heroPage }: HeroProps) {
           }}
           transition={introPlaying ? { duration: 0 } : INTRO_REVEAL_TRANSITION}
         >
-          <h1 className="hero-title-mobile">Living technology</h1>
+          <h1 className="hero-title-mobile">living technology</h1>
         </motion.div>
       </div>
 
