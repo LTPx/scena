@@ -27,6 +27,14 @@ export default function CookieBanner() {
     analytics: false,
     marketing: false,
   });
+  const [baseline, setBaseline] = useState<CookiePrefs>({
+    analytics: false,
+    marketing: false,
+  });
+
+  const isDirty =
+    prefs.analytics !== baseline.analytics ||
+    prefs.marketing !== baseline.marketing;
 
   useEffect(() => {
     const saved = readConsent();
@@ -38,12 +46,11 @@ export default function CookieBanner() {
 
     const onOpen = () => {
       const current = readConsent();
-      if (current) {
-        setPrefs({
-          analytics: current.analytics,
-          marketing: current.marketing,
-        });
-      }
+      const next: CookiePrefs = current
+        ? { analytics: current.analytics, marketing: current.marketing }
+        : { analytics: false, marketing: false };
+      setPrefs(next);
+      setBaseline(next);
       setOpen(true);
       setVisible(true);
     };
@@ -61,7 +68,15 @@ export default function CookieBanner() {
   const acceptAll = () => decide({ analytics: true, marketing: true });
   const rejectAll = () => decide({ analytics: false, marketing: false });
 
-  const onPrimaryLeft = () => (open ? decide(prefs) : setOpen(true));
+  const openPanel = () => {
+    setBaseline(prefs);
+    setOpen(true);
+  };
+
+  const onPrimaryLeft = () => {
+    if (!open) return openPanel();
+    if (isDirty) decide(prefs);
+  };
 
   const back = () => {
     const saved = readConsent();
@@ -75,8 +90,10 @@ export default function CookieBanner() {
     setPrefs((p) => ({ ...p, [category]: !p[category] }));
 
   const btn = (active: boolean) =>
-    `btn-cookie lg:flex-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A89572] ${
-      active ? "btn-cookie-active" : "btn-cookie-default"
+    `btn-cookie cursor-pointer lg:flex-none transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A89572] ${
+      active
+        ? "btn-cookie-active enabled:hover:bg-[#968462]"
+        : "btn-cookie-default enabled:hover:bg-[#A89572] enabled:hover:text-white"
     }`;
 
   const rich = {
@@ -101,9 +118,9 @@ export default function CookieBanner() {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: 40 }}
           transition={{ duration: 0.45, ease: EASE }}
-          className="fixed inset-x-[15px] bottom-[15px] z-[100] max-h-[calc(100dvh-30px)] overflow-y-auto rounded-[34px] bg-[#F6F5F1] px-4 py-[5px] font-sans text-[#A89572] lg:inset-x-[27px] lg:bottom-[27px] lg:max-h-[calc(100dvh-54px)]"
+          className="fixed inset-x-[15px] bottom-[15px] z-[100] max-h-[calc(100dvh-30px)] overflow-y-auto rounded-[34px] bg-[#F6F5F1] px-4 py-[5px] font-sans lg:px-[23px] lg:py-0 text-[#A89572] lg:inset-x-[27px] lg:bottom-[27px] lg:max-h-[calc(100dvh-54px)]"
         >
-          <div className="grid grid-cols-1 gap-y-5 py-5 lg:grid-cols-[264px_1fr_auto] lg:items-center lg:gap-y-0 lg:py-[9px]">
+          <div className="grid grid-cols-1 gap-y-5 py-5 lg:grid-cols-[264px_1fr_auto] lg:items-center lg:gap-y-0 lg:py-[18px]">
             <div className="relative lg:contents">
               <p
                 className={`font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-normal lg:col-start-1 lg:row-start-1 lg:pr-6 ${
@@ -201,9 +218,18 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={onPrimaryLeft}
-                className={btn(open)}
+                disabled={open && !isDirty}
+                className={`${btn(open && isDirty)} transition-[opacity,background-color,color] duration-200 disabled:cursor-not-allowed disabled:text-[#A89572]/60`}
+                aria-label={open ? t("save") : undefined}
               >
-                {t("configure")}
+                {open ? (
+                  <>
+                    <span className="lg:hidden">{t("saveShort")}</span>
+                    <span className="hidden lg:inline">{t("save")}</span>
+                  </>
+                ) : (
+                  t("configure")
+                )}
               </button>
 
               <button type="button" onClick={rejectAll} className={btn(false)}>

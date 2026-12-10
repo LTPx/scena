@@ -36,7 +36,6 @@
     "cookies": "Política de cookies",
     "legalNotice": "Aviso legal",
     "cookieSettings": "Configurar cookies",
-    "cookies": "Política de cookies",
     "designBy": "Diseño de",
     "newsletterConsent": "Acepto recibir la newsletter.",
     "newsletterPrivacy": "Usaremos tu correo solo para enviarte la newsletter. Consulta la <link>política de privacidad</link>.",
@@ -119,6 +118,7 @@
     },
     "acceptAll": "Aceptar todas",
     "rejectAll": "Rechazar todas",
-    "configureCookies": "Configurar cookies"
+    "configureCookies": "Configurar cookies",
+    "saveShort": "Guardar"
   }
 }
