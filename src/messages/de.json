@@ -2,10 +2,12 @@
   "Home": {
     "viewProjects": "Projekte ansehen",
     "viewShowrooms": "Showrooms ansehen",
-    "ourShowrooms": "Unsere Showrooms"
+    "ourShowrooms": "Unsere Showrooms",
+    "featuredProjects": "Ausgewählte Projekte"
   },
   "Projects": {
-    "title": "Projekte"
+    "title": "Projekte",
+    "otherProjects": "Weitere Projekte"
   },
   "Header": {
     "services": "Dienstleistungen",

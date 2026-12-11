@@ -16,6 +16,7 @@ import GlassButton from "../GlassButton";
 import TypewriterText from "../TypewriterText";
 import ScrollDots from "../ScrollDots";
 import { Link } from "@/navigation";
+import { useTranslations } from "next-intl";
 
 interface Props {
   projects: ProjectHomeWp[];
@@ -36,9 +37,12 @@ const REVEAL_BUFFER_VH = 100;
 
 export default function FeaturedProjectsDesktop({
   projects,
-  title = "Proyectos destacados",
+  title,
   animateEntrance = true,
 }: Props) {
+  const t = useTranslations("Home");
+  const heading = title ?? t("featuredProjects");
+
   const wrapperRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
   const stickyRef = useRef<HTMLDivElement>(null);
@@ -125,9 +129,9 @@ export default function FeaturedProjectsDesktop({
           style={{ paddingLeft: startOffset }}
         >
           {animateEntrance ? (
-            <TypewriterText text={title} play={isInView} />
+            <TypewriterText text={heading} play={isInView} />
           ) : (
-            title
+            heading
           )}
         </h2>
         <motion.div

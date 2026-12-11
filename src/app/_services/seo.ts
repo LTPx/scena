@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import type { YoastSeoWp } from "../_interfaces/wordpress-components";
 
 export const SITE_URL = (
-  process.env.NEXT_PUBLIC_SITE_URL ?? "https://e-scena.com"
+  process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.e-scena.com"
 ).replace(/\/$/, "");
 
 export const LOCALES = ["en", "es", "de"] as const;

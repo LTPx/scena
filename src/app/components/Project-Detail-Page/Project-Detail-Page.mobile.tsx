@@ -5,6 +5,7 @@ import { ProjectContentBlockWp } from "@/app/_interfaces/wordpress-components";
 import FeaturedProjects from "../FeaturedProjects";
 import ProjectHeroVideo from "../ProjectHeroVideo";
 import { ProjectDetailProps, useProjectDetail } from "./useProjectDetail";
+import { useTranslations } from "next-intl";
 
 const HERO_GRADIENT =
   "linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0) 20%, rgba(255, 255, 255, 0) 67.85%, rgba(0, 0, 0, 0.4) 100%)";
@@ -34,6 +35,7 @@ function ContentBlock({ block }: { block: ProjectContentBlockWp }) {
 
 export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
   useProjectDetail(data);
+  const t = useTranslations("Projects");
 
   const hasVideo = !!data.hero_video?.url;
   const poster = hasVideo
@@ -102,7 +104,7 @@ export default function ProjectDetailPageMobile({ data }: ProjectDetailProps) {
 
       <FeaturedProjects
         projects={data.other_projects}
-        title="Otros Proyectos"
+        title={t("otherProjects")}
         animateEntrance={false}
       />
     </article>

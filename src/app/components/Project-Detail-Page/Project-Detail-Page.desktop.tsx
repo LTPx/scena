@@ -12,6 +12,7 @@ import ScrollZoomImage from "../ScrollZoomImage";
 import GlassButton from "../GlassButton";
 import FeaturedProjects from "../FeaturedProjects";
 import { ProjectDetailProps, useProjectDetail } from "./useProjectDetail";
+import { useTranslations } from "next-intl";
 
 function ContentBlock({
   block,
@@ -46,7 +47,7 @@ function ContentBlock({
 
 export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
   useProjectDetail(data);
-
+  const t = useTranslations("Projects");
   let imageCount = 0;
 
   const heroVideo = data.hero_video?.url
@@ -116,7 +117,7 @@ export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
 
       <FeaturedProjects
         projects={data.other_projects}
-        title="Otros Proyectos"
+        title={t("otherProjects")}
         animateEntrance={false}
       />
     </article>

@@ -11,6 +11,7 @@ import ScrollDots from "../ScrollDots";
 import { getAspectRatioNumber } from "../Gallery/aspect";
 import { Link } from "@/navigation";
 import { useStickyHorizontal } from "../Projects-Page/useStickyHorizontal";
+import { useTranslations } from "next-intl";
 
 interface Props {
   projects: ProjectHomeWp[];
@@ -23,9 +24,11 @@ const GAP_PX = 9;
 
 export default function FeaturedProjectsMobile({
   projects,
-  title = "Proyectos destacados",
+  title,
   animateEntrance = true,
 }: Props) {
+  const t = useTranslations("Home");
+  const heading = title ?? t("featuredProjects");
   const titleRef = useRef<HTMLHeadingElement>(null);
   const isInView = useInView(titleRef, { once: true, amount: 0.9 });
 
@@ -58,9 +61,9 @@ export default function FeaturedProjectsMobile({
           className="px-4 heading-section-title text-[#A89572]"
         >
           {animateEntrance ? (
-            <TypewriterText text={title} play={isInView} />
+            <TypewriterText text={heading} play={isInView} />
           ) : (
-            title
+            heading
           )}
         </h2>
 
