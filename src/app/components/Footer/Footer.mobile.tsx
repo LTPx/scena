@@ -22,7 +22,7 @@ export default function FooterMobile({ offices }: Props) {
         src="/footer-background.png"
         alt=""
         fill
-        sizes="100vw"
+        sizes="1530px"
         className="-z-10 object-cover"
       />
 
