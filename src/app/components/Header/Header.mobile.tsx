@@ -45,7 +45,8 @@ export default function HeaderMobile() {
     hasScrolled,
     scrolled,
   } = useHideOnScroll(isOpen, pathname);
-  const barHidden = introPlaying || scrollHidden;
+  const keepBarVisible = pathname === "/projects";
+  const barHidden = introPlaying || (!keepBarVisible && scrollHidden);
   const barTransition: Transition = introPlaying
     ? { duration: 0 }
     : hasScrolled || pathname !== "/"
@@ -53,7 +54,7 @@ export default function HeaderMobile() {
       : INTRO_REVEAL_TRANSITION;
 
   const overLight = logoVariant === "brown" || menuVariant === "brown";
-  const showGradient = scrolled && overLight && !barHidden;
+  const showGradient = !keepBarVisible && scrolled && overLight && !barHidden;
 
   const [openItem, setOpenItem] = useState<string | null>(null);
 
