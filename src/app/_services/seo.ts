@@ -40,10 +40,7 @@ export function buildMetadata(
   const twitterImage = seo?.twitter_image || ogImage;
 
   const robots = IS_PROD
-    ? {
-        index: seo?.seo_robots?.index !== "noindex",
-        follow: seo?.seo_robots?.follow !== "nofollow",
-      }
+    ? { index: true, follow: true }
     : { index: false, follow: false };
 
   return {
