@@ -97,7 +97,7 @@
   "Cookies": {
     "ariaLabel": "Cookie-Hinweis",
     "title": "Ihre Privatsphäre, <em>nach Maß</em>",
-    "description": "Wir verwenden eigene Cookies, damit die Website funktioniert, und, nur wenn Sie zustimmen, Cookies von Microsoft Clarity und Meta, um zu sehen, wie die Website genutzt wird, und unsere Anzeigen zu messen. Mehr in unserer <link>Cookie-Richtlinie</link>.",
+    "description": "Wir verwenden eigene Cookies, damit die Website funktioniert, und, nur wenn Sie zustimmen, Cookies von Google Analytics, Microsoft Clarity und Meta, um zu sehen, wie die Website genutzt wird, und unsere Anzeigen zu messen. Mehr in unserer <link>Cookie-Richtlinie</link>.",
     "note": "Wir speichern Ihre Auswahl 13 Monate. Sie können sie jederzeit über «Cookie-Einstellungen» unten auf der Seite ändern.",
     "accept": "Akzeptieren",
     "reject": "Ablehnen",
@@ -115,7 +115,7 @@
     },
     "analytics": {
       "title": "Analyse",
-      "description": "Mit Microsoft Clarity sehen wir anonym, wie die Website genutzt wird, um sie zu verbessern. Diese Daten werden nicht für Werbung verwendet."
+      "description": "Mit Google Analytics und Microsoft Clarity sehen wir anonym, wie die Website genutzt wird, um sie zu verbessern. Diese Daten werden nicht für Werbung verwendet."
     },
     "marketing": {
       "title": "Marketing",

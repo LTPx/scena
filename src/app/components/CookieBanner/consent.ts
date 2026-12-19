@@ -43,6 +43,9 @@ export function updateGtagConsent(prefs: CookiePrefs) {
     ad_user_data: marketing,
     ad_personalization: marketing,
   });
+
+  window.dataLayer = window.dataLayer || [];
+  window.dataLayer.push({ event: "cookie_consent_update" });
 }
 
 export function readConsent(): CookieConsent | null {
