@@ -3,7 +3,7 @@
 import { useEffect, useRef } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
-import GlassButton from "../GlassButton";
+// import GlassButton from "../GlassButton";
 import { ProjectsPageProps, useProjectsFilter } from "./useProjectsFilter";
 import { getAspectRatioNumber } from "../Gallery/aspect";
 import { useTranslations } from "next-intl";
@@ -147,7 +147,7 @@ export default function ProjectsPageMobile({
                 />
               </Link>
 
-              {item.categories?.length > 0 && (
+              {/* {item.categories?.length > 0 && (
                 <div className="hide-scrollbar absolute inset-x-0 top-[16px] z-10 flex gap-2 overflow-x-auto px-[14px]">
                   {item.categories.map((cat) => (
                     <GlassButton
@@ -159,7 +159,7 @@ export default function ProjectsPageMobile({
                     </GlassButton>
                   ))}
                 </div>
-              )}
+              )} */}
 
               <h2 className="pointer-events-none absolute bottom-[16px] left-[14px] right-[14px] font-[Gellix] text-[30px] font-normal not-italic leading-none tracking-normal text-white">
                 {item.title}

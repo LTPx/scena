@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { Link } from "@/navigation";
 import Grid, { COLS, offsetForColumn } from "../layout/Grid";
-import GlassButton from "../GlassButton";
+// import GlassButton from "../GlassButton";
 import { useLenis } from "../SmoothScrollProvider";
 import { ProjectsPageProps, useProjectsFilter } from "./useProjectsFilter";
 import { useTranslations } from "next-intl";
@@ -138,14 +138,14 @@ export default function ProjectsPageDesktop({
 
               <h2
                 className="pointer-events-none absolute bottom-8 left-8 font-[Gellix] text-[40px] font-normal not-italic leading-[100%] tracking-[0%] text-white text-balance"
-                style={{
-                  maxWidth: `calc(${CATEGORIES_LEFT_OFFSET} - 32px - 16px)`,
-                }}
+                // style={{
+                //   maxWidth: `calc(${CATEGORIES_LEFT_OFFSET} - 32px - 16px)`,
+                // }}
               >
                 {item.title}
               </h2>
 
-              <div
+              {/* <div
                 className="pointer-events-none absolute bottom-8 right-8 z-10 flex flex-wrap items-center gap-2"
                 style={{ left: CATEGORIES_LEFT_OFFSET }}
               >
@@ -158,7 +158,7 @@ export default function ProjectsPageDesktop({
                     {cat.name}
                   </GlassButton>
                 ))}
-              </div>
+              </div> */}
             </div>
           </Grid>
         ))}
