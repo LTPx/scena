@@ -90,7 +90,7 @@ export const COLS = {
   aboutPartnersDescription: "col-start-3 col-end-11",
   outletLabel: "col-start-3 col-span-2",
   outletContent: "col-start-6 col-end-13",
-  outletDetailTitle: "col-start-6 col-end-13",
+  outletDetailTitle: "col-start-6 col-end-12",
   outletDetailImage: "col-start-1 col-end-6",
   outletDetailContent: "col-start-6 col-span-5",
   outletDetailNext: "col-start-12 col-span-1",
