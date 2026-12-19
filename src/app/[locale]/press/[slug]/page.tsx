@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import PressDetailPage from "@/app/components/Press-Detail-Page";
 import { getPressDetail } from "../../../_services/api";
 import { buildMetadata } from "../../../_services/seo";
+import { notFound } from "next/navigation";
 
 type Locale = "en" | "es" | "de";
 
@@ -30,6 +31,13 @@ export default async function PressDetail({
   params: Promise<{ locale: Locale; slug: string }>;
 }) {
   const { locale, slug } = await params;
-  const data = await getPressDetail(locale, slug);
+
+  let data;
+  try {
+    data = await getPressDetail(locale, slug);
+  } catch {
+    notFound();
+  }
+
   return <PressDetailPage data={data} />;
 }

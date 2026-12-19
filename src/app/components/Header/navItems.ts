@@ -78,3 +78,16 @@ export function getLocalizedPathname(
   const key = getServiceKeyFromSlug(match[1]);
   return key ? getServiceHref(key, targetLocale) : "/services";
 }
+
+export function getCorrectServiceSlug(
+  slug: string,
+  locale: string,
+): string | null {
+  const own = SERVICE_SLUGS[locale as Locale];
+  if (!own) return null;
+
+  if (Object.values(own).includes(slug)) return null;
+
+  const key = getServiceKeyFromSlug(slug);
+  return key ? own[key] : null;
+}

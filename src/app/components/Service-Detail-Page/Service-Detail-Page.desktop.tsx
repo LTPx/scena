@@ -62,8 +62,8 @@ export default function ServiceDetailPageDesktop({ data }: Props) {
             <div
               className="flex shrink-0 flex-col gap-[50px]"
               style={{
-                minHeight: ALIGN_TOP, // antes: height
-                marginRight: `-${TEXT_PAD_RIGHT}`, // el título usa el espacio del padding
+                minHeight: ALIGN_TOP,
+                marginRight: `-${TEXT_PAD_RIGHT}`,
               }}
             >
               <h2 className="headline-1 text-[#A89572]">{t("title")}</h2>
