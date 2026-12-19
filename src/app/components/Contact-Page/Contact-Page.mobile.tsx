@@ -6,6 +6,8 @@ import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
 import { SOCIAL_LINKS } from "../Footer/socialLinks";
 import NewsletterForm from "../Footer/NewsletterForm";
+import ObfuscatedEmail from "../ObfuscatedEmail";
+import ObfuscatedLink from "../ObfuscatedLink";
 
 interface Props {
   data: ContactPageWp;
@@ -29,12 +31,12 @@ export default function ContactPageMobile({ data }: Props) {
       <h2 className="color-text-footer w-[80%] heading-section-title">
         {t("ctaTitle")}
       </h2>
-      <a
+      <ObfuscatedLink
         href={data.cta_url?.trim() || `/${locale}/contact`}
         className="btn-gellix mt-6 w-fit"
       >
         {t("ctaButton")}
-      </a>
+      </ObfuscatedLink>
 
       <NewsletterForm
         className="mt-[50px]"
@@ -72,9 +74,7 @@ export default function ContactPageMobile({ data }: Props) {
               <br />
               {office.phone}
               <br />
-              <a href={`mailto:${office.email}`} className="underline">
-                {office.email}
-              </a>
+              <ObfuscatedEmail encoded={office.email} className="underline" />
             </p>
           </div>
         ))}

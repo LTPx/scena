@@ -7,7 +7,7 @@ import { useTranslations } from "next-intl";
 import { OutletDetailProps, useOutletDetail } from "./useOutletDetail";
 
 const SWIPE_THRESHOLD_PX = 40;
-const INFO_EMAIL = "bangolufsen@e-scena.com";
+const INFO_EMAIL_B64 = "YmFuZ29sdWZzZW5AZS1zY2VuYS5jb20=";
 
 export default function OutletDetailPageMobile(props: OutletDetailProps) {
   const t = useTranslations("OutletDetail");
@@ -24,9 +24,12 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
   const touchStartX = useRef<number | null>(null);
 
   const canBuy = product.is_available && !!product.payment_link;
-  const mailtoHref = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(
-    t("mailSubject", { product: product.name }),
-  )}&body=${encodeURIComponent(t("mailBody"))}`;
+  function handleInfoClick() {
+    const email = atob(INFO_EMAIL_B64);
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+      t("mailSubject", { product: product.name }),
+    )}&body=${encodeURIComponent(t("mailBody"))}`;
+  }
 
   function onTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
@@ -147,12 +150,13 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
           >
             {product.is_available ? t("buyNow") : t("soldOut")}
           </a>
-          <a
-            href={mailtoHref}
-            className="btn-gellix bg-transparent hover:bg-[#A89572] hover:text-white"
+          <button
+            type="button"
+            onClick={handleInfoClick}
+            className="cursor-pointer btn-gellix bg-transparent hover:bg-[#A89572] hover:text-white"
           >
             {t("requestInfo")}
-          </a>
+          </button>
         </div>
       </div>
     </div>

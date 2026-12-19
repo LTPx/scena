@@ -5,6 +5,7 @@ import { AboutPageWp } from "../../_interfaces/wordpress-components";
 import Gallery from "../Gallery";
 import PartnersMarquee from "../PartnersMarquee";
 import AboutDifferentiatorsTrack from "../AboutDifferentiatorsTrack";
+import ObfuscatedLink from "../ObfuscatedLink";
 
 interface Props {
   data: AboutPageWp;
@@ -47,12 +48,12 @@ export default function AboutPageMobile({ data }: Props) {
         </ul>
 
         <p className={`${BIG_TEXT_CLASS} mt-16 mb-4`}>{data.team.cta_title}</p>
-        <a
+        <ObfuscatedLink
           href={data.team.cta_url?.trim() || `/${locale}/contact`}
           className="btn-gellix mt-[10px]"
         >
           {data.team.cta_label}
-        </a>
+        </ObfuscatedLink>
       </section>
 
       <Gallery gallery={data.team_gallery} />

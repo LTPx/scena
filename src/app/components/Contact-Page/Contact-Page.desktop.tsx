@@ -8,6 +8,8 @@ import Grid, { COLS } from "../layout/Grid";
 import GlassButton from "../GlassButton";
 import { SOCIAL_LINKS } from "../Footer/socialLinks";
 import NewsletterForm from "../Footer/NewsletterForm";
+import ObfuscatedEmail from "../ObfuscatedEmail";
+import ObfuscatedLink from "../ObfuscatedLink";
 
 interface Props {
   data: ContactPageWp;
@@ -211,13 +213,13 @@ export default function ContactPageDesktop({ data }: Props) {
           <div>
             <CtaTitle text={t("ctaTitle")} />
 
-            <a
+            <ObfuscatedLink
               href={data.cta_url?.trim() || `/${locale}/contact`}
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >
               {t("ctaButton")}
-            </a>
+            </ObfuscatedLink>
           </div>
 
           <NewsletterForm
@@ -261,9 +263,7 @@ export default function ContactPageDesktop({ data }: Props) {
                   </span>
                 ))}
                 <span className="block">{office.phone}</span>
-                <a href={`mailto:${office.email}`} className="underline">
-                  {office.email}
-                </a>
+                <ObfuscatedEmail encoded={office.email} className="underline" />
               </p>
             </div>
           ))}

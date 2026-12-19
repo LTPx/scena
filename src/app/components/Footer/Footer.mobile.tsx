@@ -8,6 +8,8 @@ import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "./socialLinks";
 import NewsletterForm from "./NewsletterForm";
 import { openCookieSettings } from "../CookieBanner/consent";
+import ObfuscatedEmail from "../ObfuscatedEmail";
+import ObfuscatedLink from "../ObfuscatedLink";
 
 interface Props {
   offices: ContactOfficeWp[];
@@ -31,12 +33,12 @@ export default function FooterMobile({ offices, cta_url }: Props) {
       <h2 className="color-text-footer heading-section-title">
         {t("ctaTitle")}
       </h2>
-      <a
+      <ObfuscatedLink
         href={cta_url?.trim() || `/${locale}/contact`}
         className="btn-gellix mt-6 w-fit"
       >
         {t("ctaButton")}
-      </a>
+      </ObfuscatedLink>
 
       <NewsletterForm
         className="mt-[50px]"
@@ -76,9 +78,7 @@ export default function FooterMobile({ offices, cta_url }: Props) {
                 </span>
               ))}
               <span className="block">{office.phone}</span>
-              <a href={`mailto:${office.email}`} className="underline">
-                {office.email}
-              </a>
+              <ObfuscatedEmail encoded={office.email} className="underline" />
             </p>
           </div>
         ))}

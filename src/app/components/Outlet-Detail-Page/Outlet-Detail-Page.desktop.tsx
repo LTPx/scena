@@ -30,7 +30,7 @@ const CTA_TRANSITION = {
 };
 
 type CtaKey = "buy" | "info";
-const INFO_EMAIL = "bangolufsen@e-scena.com";
+const INFO_EMAIL_B64 = "YmFuZ29sdWZzZW5AZS1zY2VuYS5jb20=";
 
 interface OutletCtasProps {
   canBuy: boolean;
@@ -53,10 +53,13 @@ function OutletCtas({
 
   const subject = t("mailSubject", { product: productName });
   const body = t("mailBody");
-  const mailtoHref = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(
-    subject,
-  )}&body=${encodeURIComponent(body)}`;
 
+  function handleInfoClick() {
+    const email = atob(INFO_EMAIL_B64);
+    window.location.href = `mailto:${email}?subject=${encodeURIComponent(
+      subject,
+    )}&body=${encodeURIComponent(body)}`;
+  }
   const containerRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState<{
     x: number;
@@ -139,16 +142,17 @@ function OutletCtas({
         {isAvailable ? t("buyNow") : t("soldOut")}
       </a>
 
-      <a
+      <button
+        type="button"
         data-cta="info"
-        href={mailtoHref}
+        onClick={handleInfoClick}
         onMouseEnter={() => onHover("info")}
-        className={`relative z-10 btn-gellix bg-transparent duration-300 delay-150 ${
+        className={`cursor-pointer relative z-10 btn-gellix bg-transparent duration-300 delay-150 ${
           target === "info" ? "text-white" : "text-[#A89572]"
         }`}
       >
         {t("requestInfo")}
-      </a>
+      </button>
     </div>
   );
 }

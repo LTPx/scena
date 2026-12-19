@@ -61,6 +61,31 @@ function decodeHomeDifference(page: any) {
   }
 }
 
+const EMAIL_RE = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
+const toB64 = (s: string) => Buffer.from(s).toString("base64");
+
+function obfuscateEmailsInHtml(html: string): string {
+  if (!html) return html;
+
+  const noAnchors = html.replace(
+    /<a\b[^>]*href=["']mailto:([^"'?]+)[^"']*["'][^>]*>[\s\S]*?<\/a>/gi,
+    (_m, email: string) =>
+      `<span data-obf-email="${toB64(decodeURIComponent(email))}"></span>`,
+  );
+
+  return noAnchors.replace(
+    EMAIL_RE,
+    (email) => `<span data-obf-email="${toB64(email)}"></span>`,
+  );
+}
+
+function obfuscateMailto(url: string): string {
+  const u = (url ?? "").trim();
+  return u.toLowerCase().startsWith("mailto:")
+    ? "b64:" + Buffer.from(u).toString("base64")
+    : u;
+}
+
 export async function getWordPressPage(
   page: string,
 ): Promise<WordPressFrontendPage> {
@@ -196,7 +221,7 @@ export async function getAboutPage(locale: Locale): Promise<AboutPageWp> {
       ),
       cta_title: decodeEntities(a.team?.cta_title ?? ""),
       cta_label: decodeEntities(a.team?.cta_label ?? ""),
-      cta_url: a.team?.cta_url ?? "",
+      cta_url: obfuscateMailto(a.team?.cta_url ?? ""),
     },
     differentiators: {
       title: decodeEntities(a.differentiators?.title ?? ""),
@@ -239,8 +264,8 @@ export async function getShowroomsPage(
     locations: (s.locations ?? []).map(
       (l: { label: string; contact: string; description: string }) => ({
         label: l.label ?? "",
-        contact: l.contact ?? "",
-        description: l.description ?? "",
+        contact: obfuscateEmailsInHtml(l.contact ?? ""),
+        description: obfuscateEmailsInHtml(l.description ?? ""),
       }),
     ),
     galleries: [s.gallery ?? [], s.gallery_mallorca ?? []],
@@ -255,7 +280,7 @@ export async function getContactPage(locale: Locale): Promise<ContactPageWp> {
 
   return {
     background_image: c.background_image ?? null,
-    cta_url: c.cta_url ?? "",
+    cta_url: obfuscateMailto(c.cta_url ?? ""),
     offices: (c.offices ?? []).map(
       (o: {
         label: string;
@@ -267,7 +292,7 @@ export async function getContactPage(locale: Locale): Promise<ContactPageWp> {
         label: o.label ?? "",
         address: o.address ?? "",
         phone: o.phone ?? "",
-        email: o.email ?? "",
+        email: Buffer.from(o.email ?? "").toString("base64"),
         maps_url: o.maps_url ?? "",
       }),
     ),
@@ -357,7 +382,9 @@ export async function getLegalPage(
 
   return {
     title: decodeEntities(page.title?.rendered ?? page.title ?? ""),
-    content: page.content?.rendered ?? page.content ?? "",
+    content: obfuscateEmailsInHtml(
+      page.content?.rendered ?? page.content ?? "",
+    ),
     yoast_seo: page.yoast_seo,
   };
 }

@@ -10,6 +10,7 @@ import AboutDifferentiatorsTrack from "../AboutDifferentiatorsTrack";
 import PartnersMarquee from "../PartnersMarquee";
 import { motion } from "framer-motion";
 import { INTRO_REVEAL_TRANSITION } from "../../context/introStore";
+import ObfuscatedLink from "../ObfuscatedLink";
 
 interface Props {
   data: AboutPageWp;
@@ -196,12 +197,12 @@ export default function AboutPageDesktop({ data }: Props) {
               {data.team.cta_title}
             </p>
 
-            <a
+            <ObfuscatedLink
               href={data.team.cta_url || `/${locale}/contact`}
               className="btn-gellix mt-2"
             >
               {data.team.cta_label}
-            </a>
+            </ObfuscatedLink>
           </div>
         </Grid>
 

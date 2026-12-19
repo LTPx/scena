@@ -5,6 +5,7 @@ import Image from "next/image";
 import { ShowroomPageWp } from "../../_interfaces/wordpress-components";
 import { getAspectRatio } from "../Gallery/aspect";
 import { useVerticalToHorizontalScroll } from "../Projects-Page/useVerticalToHorizontalScroll";
+import ObfuscatedHtml from "../ObfuscatedHtml";
 
 interface Props {
   data: ShowroomPageWp;
@@ -152,9 +153,9 @@ export default function ShowroomsSectionMobile({ data }: Props) {
           })}
         </div>
 
-        <div
+        <ObfuscatedHtml
           className="font-[Gellix] text-[20px] font-normal not-italic leading-[100%] tracking-[0%] text-[#F6F5F1]"
-          dangerouslySetInnerHTML={{ __html: activeLocation.contact }}
+          html={activeLocation.contact}
         />
       </div>
 

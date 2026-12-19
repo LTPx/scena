@@ -7,6 +7,7 @@ import { ShowroomPageWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS } from "../layout/Grid";
 import { getAspectRatio } from "../Gallery/aspect";
 import GlassButton from "../GlassButton";
+import ObfuscatedHtml from "../ObfuscatedHtml";
 
 interface Props {
   data: ShowroomPageWp;
@@ -119,9 +120,9 @@ export default function ShowroomsSectionDesktop({ data, speed = 0.6 }: Props) {
             })}
           </div>
 
-          <div
+          <ObfuscatedHtml
             className="font-sans font-normal text-[20px] leading-[120%] tracking-normal text-[#F6F5F1] [&_a]:underline"
-            dangerouslySetInnerHTML={{ __html: activeLocation.contact }}
+            html={activeLocation.contact}
           />
         </div>
       </Grid>
