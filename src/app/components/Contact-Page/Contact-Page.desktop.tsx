@@ -2,11 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS } from "../layout/Grid";
 import GlassButton from "../GlassButton";
-import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "../Footer/socialLinks";
 import NewsletterForm from "../Footer/NewsletterForm";
 
@@ -186,6 +185,7 @@ function BottomRow({
 
 export default function ContactPageDesktop({ data }: Props) {
   const t = useTranslations("Contact");
+  const locale = useLocale();
 
   return (
     <div
@@ -210,13 +210,14 @@ export default function ContactPageDesktop({ data }: Props) {
         >
           <div>
             <CtaTitle text={t("ctaTitle")} />
-            <Link
-              href="/contact"
+
+            <a
+              href={data.cta_url?.trim() || `/${locale}/contact`}
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >
               {t("ctaButton")}
-            </Link>
+            </a>
           </div>
 
           <NewsletterForm

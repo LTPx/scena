@@ -103,6 +103,7 @@ export interface ContactOfficeWp {
 export interface ContactPageWp {
   background_image: ImageAcf;
   offices: ContactOfficeWp[];
+  cta_url: string;
 }
 
 export interface NewsItemWp {
@@ -221,6 +222,7 @@ export interface AboutTeamWp {
   positions: AboutTeamPositionWp[];
   cta_title: string;
   cta_label: string;
+  cta_url: string;
 }
 
 export interface AboutDifferentiatorCardWp {

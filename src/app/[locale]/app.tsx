@@ -12,12 +12,13 @@ const HIDDEN_FOOTER_PREFIX_ROUTES = ["/contact", "/showrooms"];
 interface Props {
   children: React.ReactNode;
   offices: ContactOfficeWp[];
+  cta_url: string;
 }
 
 const startsWithRoute = (pathname: string, route: string) =>
   pathname === route || pathname.startsWith(`${route}/`);
 
-function App({ children, offices }: Props) {
+function App({ children, offices, cta_url }: Props) {
   const pathname = usePathname();
   const isDesktop = useIsDesktop();
 
@@ -48,7 +49,7 @@ function App({ children, offices }: Props) {
 
       {!hideFooter && (
         <div className="relative z-10 lg:fixed lg:inset-0 lg:z-0 lg:flex lg:h-screen lg:items-end">
-          <Footer offices={offices} />
+          <Footer offices={offices} cta_url={cta_url} />{" "}
         </div>
       )}
     </div>

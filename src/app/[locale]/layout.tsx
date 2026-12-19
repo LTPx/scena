@@ -38,9 +38,13 @@ export default async function LocaleLayout({
 
   const messages = await getMessages();
 
-  const offices = await getContactPage(locale as "en" | "es" | "de")
-    .then((c) => c.offices)
-    .catch(() => []);
+  const contactData = await getContactPage(locale as "en" | "es" | "de").catch(
+    () => ({
+      offices: [],
+      cta_url: "",
+      background_image: null,
+    }),
+  );
 
   return (
     <html lang={locale}>
@@ -67,7 +71,9 @@ export default async function LocaleLayout({
         </noscript>
 
         <NextIntlClientProvider locale={locale} messages={messages}>
-          <App offices={offices}>{children}</App>
+          <App offices={contactData.offices} cta_url={contactData.cta_url}>
+            {children}
+          </App>{" "}
           <CookieBanner />
         </NextIntlClientProvider>
       </body>

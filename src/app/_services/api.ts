@@ -196,6 +196,7 @@ export async function getAboutPage(locale: Locale): Promise<AboutPageWp> {
       ),
       cta_title: decodeEntities(a.team?.cta_title ?? ""),
       cta_label: decodeEntities(a.team?.cta_label ?? ""),
+      cta_url: a.team?.cta_url ?? "",
     },
     differentiators: {
       title: decodeEntities(a.differentiators?.title ?? ""),
@@ -254,6 +255,7 @@ export async function getContactPage(locale: Locale): Promise<ContactPageWp> {
 
   return {
     background_image: c.background_image ?? null,
+    cta_url: c.cta_url ?? "",
     offices: (c.offices ?? []).map(
       (o: {
         label: string;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { AboutPageWp } from "../../_interfaces/wordpress-components";
 import Gallery from "../Gallery";
 import PartnersMarquee from "../PartnersMarquee";
@@ -16,6 +16,7 @@ const BIG_TEXT_CLASS = "heading-section-title text-[#A89572]";
 
 export default function AboutPageMobile({ data }: Props) {
   const t = useTranslations("About.sections");
+  const locale = useLocale();
 
   return (
     <div data-header-theme="light" className="relative">
@@ -46,9 +47,12 @@ export default function AboutPageMobile({ data }: Props) {
         </ul>
 
         <p className={`${BIG_TEXT_CLASS} mt-16 mb-4`}>{data.team.cta_title}</p>
-        <button type="button" className="btn-gellix mt-[10px]">
+        <a
+          href={data.team.cta_url?.trim() || `/${locale}/contact`}
+          className="btn-gellix mt-[10px]"
+        >
           {data.team.cta_label}
-        </button>
+        </a>
       </section>
 
       <Gallery gallery={data.team_gallery} />

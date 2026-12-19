@@ -2,7 +2,7 @@
 
 import { AboutPageWp } from "@/app/_interfaces/wordpress-components";
 import { useEffect, useRef, useState } from "react";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import Grid, { COLS } from "../layout/Grid";
 import { useLenis } from "../SmoothScrollProvider";
 import Gallery from "../Gallery";
@@ -30,6 +30,7 @@ export default function AboutPageDesktop({ data }: Props) {
   const [activeSection, setActiveSection] = useState<SectionKey>("team");
   const [isTransitioning, setIsTransitioning] = useState(false);
   const lenis = useLenis();
+  const locale = useLocale();
 
   const teamRef = useRef<HTMLElement>(null);
   const differentiatorsRef = useRef<HTMLDivElement>(null);
@@ -194,9 +195,13 @@ export default function AboutPageDesktop({ data }: Props) {
             <p className="mb-4 font-[Gellix] text-[40px] font-normal not-italic leading-[120%] tracking-[0%] text-[#A89572]">
               {data.team.cta_title}
             </p>
-            <button type="button" className="btn-gellix mt-2">
+
+            <a
+              href={data.team.cta_url || `/${locale}/contact`}
+              className="btn-gellix mt-2"
+            >
               {data.team.cta_label}
-            </button>
+            </a>
           </div>
         </Grid>
 

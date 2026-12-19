@@ -1,10 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { ContactPageWp } from "../../_interfaces/wordpress-components";
 import GlassButton from "../GlassButton";
-import { Link } from "@/navigation";
 import { SOCIAL_LINKS } from "../Footer/socialLinks";
 import NewsletterForm from "../Footer/NewsletterForm";
 
@@ -15,6 +14,7 @@ interface Props {
 export default function ContactPageMobile({ data }: Props) {
   const t = useTranslations("Contact");
   const tf = useTranslations("Footer");
+  const locale = useLocale();
 
   return (
     <div className="relative isolate z-0 flex min-h-dvh flex-col overflow-hidden px-[15px] pb-[20px] pt-[30px] font-sans text-[#F6F5F1]">
@@ -29,9 +29,12 @@ export default function ContactPageMobile({ data }: Props) {
       <h2 className="color-text-footer w-[80%] heading-section-title">
         {t("ctaTitle")}
       </h2>
-      <Link href="/contact" className="btn-gellix mt-6 w-fit">
+      <a
+        href={data.cta_url?.trim() || `/${locale}/contact`}
+        className="btn-gellix mt-6 w-fit"
+      >
         {t("ctaButton")}
-      </Link>
+      </a>
 
       <NewsletterForm
         className="mt-[50px]"

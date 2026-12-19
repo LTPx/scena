@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
-import { useTranslations } from "next-intl";
+import { useTranslations, useLocale } from "next-intl";
 import { ContactOfficeWp } from "../../_interfaces/wordpress-components";
 import Grid, { COLS, colSpanWidth } from "../layout/Grid";
 import GlassButton from "../GlassButton";
@@ -13,6 +13,7 @@ import NewsletterForm from "./NewsletterForm";
 
 interface Props {
   offices: ContactOfficeWp[];
+  cta_url: string;
 }
 
 const LOGO_RATIO = 600 / 122;
@@ -227,8 +228,9 @@ function RightInfo() {
   );
 }
 
-export default function FooterDesktop({ offices }: Props) {
+export default function FooterDesktop({ offices, cta_url }: Props) {
   const t = useTranslations("Footer");
+  const locale = useLocale();
 
   return (
     <footer className="relative h-[100dvh] w-screen max-w-none overflow-hidden py-10 text-white md:py-[40px] font-sans">
@@ -261,13 +263,13 @@ export default function FooterDesktop({ offices }: Props) {
             >
               {t("ctaTitle")}
             </h2>
-            <Link
-              href="/contact"
+            <a
+              href={cta_url?.trim() || `/${locale}/contact`}
               className="btn-gellix"
               style={{ marginTop: px(20) }}
             >
               {t("ctaButton")}
-            </Link>
+            </a>
           </div>
 
           <NewsletterForm

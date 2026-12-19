@@ -10,6 +10,7 @@
 ├── package.json
 ├── postcss.config.mjs
 ├── public
+│   ├── _redirects
 │   ├── file.svg
 │   ├── fonts
 │   │   ├── QuadrantText-Regular.otf
@@ -219,4 +220,4 @@
 │   └── routing.ts
 └── tsconfig.json
 
-56 directories, 164 files
+56 directories, 165 files
