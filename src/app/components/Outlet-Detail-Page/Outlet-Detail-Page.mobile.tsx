@@ -4,10 +4,10 @@ import { useRef } from "react";
 import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { useTranslations } from "next-intl";
-import { Link } from "@/navigation";
 import { OutletDetailProps, useOutletDetail } from "./useOutletDetail";
 
 const SWIPE_THRESHOLD_PX = 40;
+const INFO_EMAIL = "bangolufsen@e-scena.com";
 
 export default function OutletDetailPageMobile(props: OutletDetailProps) {
   const t = useTranslations("OutletDetail");
@@ -24,6 +24,9 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
   const touchStartX = useRef<number | null>(null);
 
   const canBuy = product.is_available && !!product.payment_link;
+  const mailtoHref = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(
+    t("mailSubject", { product: product.name }),
+  )}&body=${encodeURIComponent(t("mailBody"))}`;
 
   function onTouchStart(e: React.TouchEvent) {
     touchStartX.current = e.touches[0].clientX;
@@ -144,12 +147,12 @@ export default function OutletDetailPageMobile(props: OutletDetailProps) {
           >
             {product.is_available ? t("buyNow") : t("soldOut")}
           </a>
-          <Link
-            href="/contact"
+          <a
+            href={mailtoHref}
             className="btn-gellix bg-transparent hover:bg-[#A89572] hover:text-white"
           >
             {t("requestInfo")}
-          </Link>
+          </a>
         </div>
       </div>
     </div>

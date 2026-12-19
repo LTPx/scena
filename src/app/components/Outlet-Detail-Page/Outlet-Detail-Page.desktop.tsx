@@ -30,11 +30,13 @@ const CTA_TRANSITION = {
 };
 
 type CtaKey = "buy" | "info";
+const INFO_EMAIL = "bangolufsen@e-scena.com";
 
 interface OutletCtasProps {
   canBuy: boolean;
   isAvailable: boolean;
   paymentLink?: string;
+  productName: string;
   hover: CtaKey | null;
   onHover: (value: CtaKey | null) => void;
 }
@@ -43,10 +45,18 @@ function OutletCtas({
   canBuy,
   isAvailable,
   paymentLink,
+  productName,
   hover,
   onHover,
 }: OutletCtasProps) {
   const t = useTranslations("OutletDetail");
+
+  const subject = t("mailSubject", { product: productName });
+  const body = t("mailBody");
+  const mailtoHref = `mailto:${INFO_EMAIL}?subject=${encodeURIComponent(
+    subject,
+  )}&body=${encodeURIComponent(body)}`;
+
   const containerRef = useRef<HTMLDivElement>(null);
   const [rect, setRect] = useState<{
     x: number;
@@ -129,16 +139,16 @@ function OutletCtas({
         {isAvailable ? t("buyNow") : t("soldOut")}
       </a>
 
-      <Link
+      <a
         data-cta="info"
-        href="/contact"
+        href={mailtoHref}
         onMouseEnter={() => onHover("info")}
         className={`relative z-10 btn-gellix bg-transparent duration-300 delay-150 ${
           target === "info" ? "text-white" : "text-[#A89572]"
         }`}
       >
         {t("requestInfo")}
-      </Link>
+      </a>
     </div>
   );
 }
@@ -387,6 +397,7 @@ export default function OutletDetailPageDesktop(props: OutletDetailPageProps) {
                         canBuy={canBuy}
                         isAvailable={p.is_available}
                         paymentLink={p.payment_link}
+                        productName={p.name}
                         hover={isActive ? ctaHover : null}
                         onHover={setCtaHover}
                       />

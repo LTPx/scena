@@ -85,7 +85,9 @@
     "soldOut": "Ausverkauft",
     "requestInfo": "Informationen anfragen",
     "nextProduct": "Nächstes Produkt",
-    "viewPhoto": "Foto {number} ansehen"
+    "viewPhoto": "Foto {number} ansehen",
+    "mailSubject": "Ich interessiere mich für {product}",
+    "mailBody": "Ich interessiere mich für dieses Produkt"
   },
   "NotFound": {
     "title": "Seite nicht gefunden",

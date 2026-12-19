@@ -88,7 +88,9 @@
     "soldOut": "Sold out",
     "requestInfo": "Request information",
     "nextProduct": "Next product",
-    "viewPhoto": "View photo {number}"
+    "viewPhoto": "View photo {number}",
+    "mailSubject": "I'm interested in {product}",
+    "mailBody": "I'm interested in this product"
   },
   "NotFound": {
     "title": "Page not found",
