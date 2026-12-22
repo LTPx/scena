@@ -78,10 +78,10 @@ export default function ProjectsPageMobile({
       data-header-theme="light"
       className="relative isolate z-0 pb-[40px]"
     >
-      <div className="sticky top-0 z-20 bg-[#F6F5F1] pt-[110px]">
+      <div className="sticky top-0 z-20 bg-[#F6F5F1] pt-[80px]">
         <h1 className="heading-header-label">{t("title")}</h1>
 
-        <div className="relative flex flex-wrap items-center gap-2 px-[16px] pb-[4px]">
+        {/* <div className="relative flex flex-wrap items-center gap-2 px-[16px] pb-[4px]">
           {data.filters.map((filter) => {
             const isActive = activeFilter === filter.slug;
             return (
@@ -97,7 +97,7 @@ export default function ProjectsPageMobile({
               </button>
             );
           })}
-        </div>
+        </div> */}
 
         <div
           aria-hidden
@@ -111,7 +111,7 @@ export default function ProjectsPageMobile({
 
       <div
         className="flex flex-col px-[16px]"
-        style={{ gap: GAP_PX, paddingTop: FILTERS_FADE_HEIGHT_PX }}
+        style={{ gap: GAP_PX /* , paddingTop: FILTERS_FADE_HEIGHT_PX */ }}
       >
         {filteredProjects.map((item, index) => {
           const image = item.feature_image;

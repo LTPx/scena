@@ -87,7 +87,7 @@ export default function ProjectsPageDesktop({
               {t("title")}
             </h1>
           </div>
-
+          {/* 
           <div
             className={`${COLS.projectFilters} mt-[37px] flex flex-wrap items-center gap-2`}
           >
@@ -106,7 +106,7 @@ export default function ProjectsPageDesktop({
                 </button>
               );
             })}
-          </div>
+          </div> */}
         </Grid>
       </div>
 
