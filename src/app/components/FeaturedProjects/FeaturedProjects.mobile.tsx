@@ -108,7 +108,7 @@ export default function FeaturedProjectsMobile({
                     </span>
                   </Link>
 
-                  <div className="absolute bottom-[68px] left-5 z-10 flex flex-wrap gap-2">
+                  {/* <div className="absolute bottom-[68px] left-5 z-10 flex flex-wrap gap-2">
                     {project.categories.map((category) => (
                       <GlassButton
                         key={category.id}
@@ -117,7 +117,7 @@ export default function FeaturedProjectsMobile({
                         {category.name}
                       </GlassButton>
                     ))}
-                  </div>
+                  </div> */}
                 </div>
               );
             })}

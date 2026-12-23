@@ -12,7 +12,7 @@ import Image from "next/image";
 
 import { ProjectHomeWp } from "../../_interfaces/wordpress-components";
 import { colSpanWidth, offsetForColumn, GRID_MARGIN_PX } from "../layout/Grid";
-import GlassButton from "../GlassButton";
+// import GlassButton from "../GlassButton";
 import TypewriterText from "../TypewriterText";
 import ScrollDots from "../ScrollDots";
 import { Link } from "@/navigation";
@@ -168,7 +168,7 @@ export default function FeaturedProjectsDesktop({
                 </span>
               </Link>
 
-              <div
+              {/* <div
                 className="absolute bottom-8 z-10 flex gap-2"
                 style={{ left: tagsLeftOffset }}
               >
@@ -180,7 +180,7 @@ export default function FeaturedProjectsDesktop({
                     {category.name}
                   </GlassButton>
                 ))}
-              </div>
+              </div> */}
             </div>
           ))}
 
