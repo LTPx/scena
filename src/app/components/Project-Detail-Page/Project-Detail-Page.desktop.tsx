@@ -9,7 +9,7 @@ import Grid, {
   PROJECT_IMAGE_SPAN,
 } from "../layout/Grid";
 import ScrollZoomImage from "../ScrollZoomImage";
-import GlassButton from "../GlassButton";
+// import GlassButton from "../GlassButton";
 import FeaturedProjects from "../FeaturedProjects";
 import { ProjectDetailProps, useProjectDetail } from "./useProjectDetail";
 import { useTranslations } from "next-intl";
@@ -68,7 +68,7 @@ export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
               {data.title}
             </h1>
 
-            <div
+            {/* <div
               className={`${COLS.projectFilters} flex w-fit flex-wrap items-center gap-2`}
             >
               {data.categories.map((cat) => (
@@ -76,7 +76,7 @@ export default function ProjectDetailPageDesktop({ data }: ProjectDetailProps) {
                   {cat.name}
                 </GlassButton>
               ))}
-            </div>
+            </div> */}
           </Grid>
         </Cover>
       </div>
